@@ -1,0 +1,6 @@
+{
+  "name": "agent-board",
+  "version": "0.1.0",
+  "description": "Live board of the subagents working in this project",
+  "types": "./types/index.d.ts"
+}

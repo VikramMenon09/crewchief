@@ -1,0 +1,10 @@
+.DS_Store
+mods/agent-board/.claude-plugin/types/
+node_modules/
+settings.local.json
+backups/
+.env*
+__pycache__/
+*.pyc
+*.log
+.impeccable/

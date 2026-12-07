@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisbon Trip May 2028 (example)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Calm editorial plan: warm off-white ground, serif headings, one clay accent, hairline rules, single centred column */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--mute:light-dark(#5e5d59,#b0aea5);--rule:light-dark(#e8e6dc,#3a3937);--acc:#d97757;--acc-ink:light-dark(#a8482a,#e8957a);--ok:light-dark(#2f6b3f,#8fcf9d);--est:light-dark(#8a5a12,#e3b865)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--acc-ink);text-decoration-color:var(--acc)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.wide{margin-inline:calc((100% - min(900px,100vw - 40px))/2)}
+section{padding:56px 0 8px}
+header{padding:64px 0 8px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.12;font-weight:600}
+h2{font-size:clamp(25px,4vw,31px);line-height:1.2;margin-bottom:12px}
+h3{font-size:19px;line-height:1.3;font-weight:600}
+.lede{color:var(--mute);margin:18px 0 0;font-size:17.5px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.fig1{border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.fig1.main{border-color:var(--acc)}
+.fig1 b{display:block;font:500 clamp(28px,5vw,36px)/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.fig1.main b{color:var(--acc-ink)}
+.fig1 .k{display:block;font-weight:500;margin-top:8px}
+.fig1 span{font-size:14.5px;color:var(--mute);display:block;margin-top:2px;line-height:1.5}
+.note{font-size:14.5px;color:var(--mute);margin:12px 0 0}
+.days{margin-top:20px}
+.day{display:grid;grid-template-columns:96px minmax(0,1fr) 150px;gap:24px;padding:24px 0;border-top:1px solid var(--rule)}
+.day:last-child{border-bottom:1px solid var(--rule)}
+.day .when b{display:block;font-weight:500;font-size:15px;color:var(--ink)}
+.day .when span{font-size:13.5px;color:var(--mute)}
+.day.big .when b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:middle}
+.day ul{margin:10px 0 0;padding-left:18px}.day li{margin:5px 0}.day li::marker{color:var(--mute)}
+.day .cost{text-align:right;font-size:14px;color:var(--mute)}
+.day .cost b{display:block;font-size:17px;font-weight:500;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500;border-bottom-color:var(--ink)}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sum td,tr.grand td{font-weight:600}
+tr.sum td{border-top:1px solid var(--ink)}
+tr.grand td.r{color:var(--acc-ink)}
+tr.grand td{font-size:16.5px}
+.ok{color:var(--ok);white-space:nowrap}.est{color:var(--est);white-space:nowrap}
+.two,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:20px 22px}
+.card h3{margin-bottom:8px}
+.card p{margin:8px 0 0}
+details{margin-top:16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600}
+summary::marker{color:var(--acc)}
+.src{columns:2 280px;font-size:14.5px;padding-left:18px;margin:16px 0 0}.src li{break-inside:avoid;margin-bottom:6px}
+.bk-h{margin-top:36px}.bk-sub{margin:6px 0 0}
+.opts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:6px 16px;align-items:start;border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.opt.best{border-color:var(--acc)}.opt.skip{opacity:.82}
+.opt .rk{font:600 22px/1.2 "Source Serif 4",Georgia,serif;color:var(--mute)}.opt.best .rk{color:var(--acc-ink)}
+.opt h4{margin:0;font:600 17px/1.35 Inter,system-ui,sans-serif}
+.opt .dt{margin:4px 0 0;font-size:15px}
+.opt .fp{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.opt .sk{margin:6px 0 0;font-size:14px;color:var(--est);font-weight:500}
+.opt .pr{text-align:right;grid-column:3;grid-row:1/span 2;width:200px}
+.opt .pr b{display:block;font:500 clamp(28px,5vw,34px)/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.opt.best .pr b{color:var(--acc-ink)}.opt .pr span{font-size:13.5px;line-height:1.4;color:var(--mute)}
+.opt .meta{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:6px}
+.tag{font-size:12.5px;font-weight:500;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--mute);white-space:nowrap}
+.tag.acc{border-color:var(--acc);color:var(--acc-ink)}
+.opt .bt{margin-left:auto;display:inline-block;border:1px solid var(--ink);border-radius:8px;padding:9px 16px;font-size:14.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.opt .bt:hover{background:var(--ink);color:var(--bg)}
+.opt.best .bt{border-color:var(--acc);background:var(--acc);color:#141413}.opt.best .bt:hover{background:var(--acc-ink);border-color:var(--acc-ink);color:#fff}
+.tips{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.tips h4{margin:0;font-size:14px;font-weight:500;color:var(--mute)}
+.tips ul{margin:6px 0 0;padding-left:18px;font-size:15px}.tips li{margin:4px 0}.tips li::marker{color:var(--mute)}
+footer{font-size:14.5px;color:var(--mute);padding:8px 0 72px}
+@media(max-width:900px){.two,.grid3{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:84px minmax(0,1fr);gap:8px 20px}.day .cost{grid-column:2;text-align:left}.day .cost b{display:inline;margin-right:6px}}
+@media(max-width:600px){body{font-size:16px}header{padding-top:40px}section{padding-top:44px}.day{grid-template-columns:minmax(0,1fr);gap:6px}.day .cost{grid-column:1}.day .when b,.day .when span{display:inline;margin-right:8px}table{font-size:13.5px}th,td{padding:9px 8px}.fig1{padding:14px}.figs{gap:10px}}
+@media(max-width:700px){.opt{grid-template-columns:28px minmax(0,1fr);padding:16px}.opt .pr{grid-column:2;grid-row:auto;text-align:left;margin-top:4px;width:auto}.opt .pr b{display:inline;margin-right:8px}.opt .meta{grid-column:1/-1}.opt .bt{margin-left:0;width:100%;text-align:center;padding:12px 16px}}
+@media(max-width:400px){.figs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<p class="note" style="margin:0 0 14px"><b>Example trip, sample prices.</b> Every name, price and time on this page is made up to show the layout.</p>
+<h1>Lisbon with three friends, May 12 to 18, 2028</h1>
+<p class="lede">Seven days and six nights, from New York. You ride Tram 28 through Alfama, eat pastéis de nata in Belém, spend a day among the palaces of Sintra, and catch a fado night in a small tavern. You'll stay in one apartment, use the metro and trams everywhere and eat cheap.</p>
+<div class="figs">
+<div class="fig1 main"><b>≈ $1,959</b><span class="k">per person, easy plan</span><span>Nonstop flights. $7,836 for all four.</span></div>
+<div class="fig1"><b>≈ $1,552</b><span class="k">per person, cheapest plan</span><span>One-stop flights, backpacks only. $6,208 for all four.</span></div>
+</div>
+<p class="note">US dollars, including a 10% buffer. Sample prices for an example trip, so treat them as illustrations.</p>
+</div>
+</header>
+
+<main>
+<section id="days">
+<div class="wrap">
+<h2>Day by day</h2>
+<p class="note" style="margin-top:0">Costs are per person, in US dollars, for the paid things that day, including a 24-hour transit pass where used. Food is counted separately at about $40 a day.</p>
+<div class="days" id="daylist"></div>
+</div>
+</section>
+
+<section id="costs">
+<div class="wrap">
+<h2>Cost breakdown, per person and for the group</h2>
+<p class="note" style="margin-top:0">The easy plan is the JFK to LIS nonstop plus the Alfama apartment. The cheapest plan is a one-stop fare with a personal item only (no bag fees) plus the Arroios apartment. Euro prices converted at an assumed 1 USD = 0.92 EUR (sample rate).</p>
+<div class="wide"><div class="scroll"><table id="costtab"></table></div></div>
+<h3 style="margin:36px 0 0">Activities in the total (per person)</h3>
+<div class="wide"><div class="scroll"><table id="acttab"></table></div></div>
+<p class="note">"Confirmed" and "Estimate" are shown here the way a real plan would label them. In this example, all prices are samples. The Sintra train and bus are their own row above.</p>
+</div>
+</section>
+
+<section id="book">
+<div class="wrap">
+<h2>Where to book</h2>
+<p class="note" style="margin-top:0">Ranked cheapest first by all-in price per person. The Easy and Cheapest plans in the cost table use the tagged options.</p>
+<h3 class="bk-h">Flights</h3>
+<p class="note bk-sub">New York to Lisbon, May 12 to 18, 2028. Prices are per person, round trip. All-in means the fare plus any bags a normal traveler needs.</p>
+<ol class="opts" id="flightlist"></ol>
+<div class="tips"><h4>Booking tips</h4><ul id="flighttips"></ul></div>
+<h3 class="bk-h">Places to stay</h3>
+<p class="note bk-sub">May 12 to 18, 2028, 6 nights, 4 people. Listings often leave out taxes, so totals with tax are estimates.</p>
+<ol class="opts" id="staylist"></ol>
+<div class="tips"><h4>Booking tips</h4><ul id="staytips"></ul></div>
+</div>
+</section>
+
+<section id="know">
+<div class="wrap">
+<h2>Must-knows before you go</h2>
+<div class="grid3" id="know3"></div>
+</div>
+</section>
+
+<section id="sources">
+<div class="wrap">
+<details>
+<summary>Sources (example)</summary>
+<p class="note">This is an example page, so the sources are generic homepages. A real plan lists the exact page behind every price, with the date it was checked.</p>
+<ul class="src" id="srcs"></ul>
+</details>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><p>Example trip with sample prices, not a quote. Real fares and rentals will differ.</p></div></footer>
+
+<script>
+{
+const N=4;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=[
+{id:'d1',dn:'Fri 12',stop:'Fly in',t:'Fly in, first custard tart',big:1,cost:'$8',cn:'24-hour pass',items:['Fly JFK Thursday 6:10p to LIS Friday 8:20a, nonstop overnight (about 7 h).','At the airport metro station, buy a rechargeable card and load a 24-hour pass (about $8). The red line runs from the airport straight into the city.','Drop your bags at the apartment, then walk the Baixa grid down to Praça do Comércio.','Dinner: grilled sardines or a pastel de bacalhau in a tasca (about $12).']},
+{id:'d2',dn:'Sat 13',stop:'Alfama',t:'Tram 28 and Alfama',cost:'$25',cn:'castle, pass',items:['Ride Tram 28 from Martim Moniz, early to beat the queue. Sit on the right-hand side for the views.','Tour São Jorge Castle ($17) for the panorama over the red roofs.','Wander Alfama\'s lanes and stop at the Miradouro de Santa Luzia.','Evening: small plates and vinho verde in Graça.']},
+{id:'d3',dn:'Sun 14',stop:'Belém',t:'Belém, towers and pastries',cost:'$28',cn:'tower, monastery, pass',items:['Take the 15E tram or the train to Belém.','Climb Belém Tower ($8), then see the cloisters of Jerónimos Monastery ($12).','Queue for a custard tart at the famous bakery nearby (about $2 each).','Sunset on the riverfront at the Padrão dos Descobrimentos monument.']},
+{id:'d4',dn:'Mon 15',stop:'Sintra',t:'Day trip to Sintra',big:1,cost:'$43',cn:'train, bus, Pena, Regaleira',items:['9:00am: suburban train from Rossio station to Sintra (about 40 min, $5 round trip, estimate).','Take the hop-on bus loop up the hill (about $7, estimate), then tour Pena Palace ($17). Book a timed slot ahead.','Walk down to Quinta da Regaleira ($14) and the spiral Initiation Well.','Lunch in Sintra village: a travesseiro pastry and a sandwich (about $10).','Last train back around 6:30pm.']},
+{id:'d5',dn:'Tue 16',stop:'Tiles and fado',t:'Tiles by day, fado by night',cost:'$44',cn:'museum, fado, pass',items:['Tile Museum ($8, estimate), a former convent full of azulejos.','Afternoon at the LX Factory market and its bookshop.','Evening: fado dinner in Alfama, music with a set menu (about $28, estimate). Book ahead.']},
+{id:'d6',dn:'Wed 17',stop:'The river',t:'Rooftops and a sunset boat',cost:'$35',cn:'boat cruise, pass',items:['Morning at the Time Out Market, then up the Santa Justa lift for the view (free to stand at the top via the Carmo ruins).','Free afternoon: Príncipe Real garden and a coffee on a terrace.','Evening: a sunset sailing on the Tagus ($27, estimate).']},
+{id:'d7',dn:'Thu 18',stop:'Fly home',t:'Last coffee and fly home',cost:'$0',cn:'pass covers metro',items:['One last coffee and a custard tart.','Take the metro to the airport by 8:30am. The pass you validated Wednesday morning is still valid.','LIS 11:40a to JFK 3:25p nonstop (example). Arrive about 3 hours early.']}
+];
+document.getElementById('daylist').innerHTML=days.map(d=>`<article class="day${d.big?' big':''}" id="${d.id}"><div class="when"><b>${esc(d.dn)}</b><span>May 2028</span></div><div><h3>${esc(d.t)}</h3><ul>${d.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div class="cost"><b>${esc(d.cost)}</b>${esc(d.cn)}</div></article>`).join('');
+
+const rows=[
+['Flights, round trip (fare)','Nonstop, JFK to LIS','One stop in Dublin, red-eye out',680,590],
+['Bags, both ways','Checked bag, $50 each way','Personal item only, $0',100,0],
+['Apartment, 6 nights incl. est. taxes','Alfama, split 4 ways','Arroios, split 4 ways',540,360],
+['Sintra day trip, there and back','Train and hop-on bus','Same',12,12],
+['Metro and tram','Five 24-hour passes','Same',38,38],
+['Activities (8, listed below)','Mix of confirmed and estimates','Same',131,131],
+['Food, 7 days at about $40 a day','Cheap eats, café breakfasts','Same',280,280]
+];
+const f=n=>'$'+Math.round(n).toLocaleString('en-US');
+const sa=rows.reduce((s,r)=>s+r[3],0),sb=rows.reduce((s,r)=>s+r[4],0);
+document.getElementById('costtab').innerHTML=`<thead><tr><th>Item</th><th>Easy plan</th><th class="r">Easy</th><th>Cheapest plan</th><th class="r">Cheapest</th></tr></thead><tbody>`+
+rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="r">${f(r[3])}</td><td>${esc(r[2])}</td><td class="r">${f(r[4])}</td></tr>`).join('')+
+`<tr class="sum"><td>Subtotal per person</td><td></td><td class="r">${f(sa)}</td><td></td><td class="r">${f(sb)}</td></tr>`+
+`<tr><td>Buffer, 10% (fare changes, souvenirs, taxis)</td><td></td><td class="r">${f(sa*.1)}</td><td></td><td class="r">${f(sb*.1)}</td></tr>`+
+`<tr class="grand"><td>Per person</td><td></td><td class="r">${f(sa*1.1)}</td><td></td><td class="r">${f(sb*1.1)}</td></tr>`+
+`<tr class="grand"><td>Group of ${N}</td><td></td><td class="r">${f(sa*1.1*N)}</td><td></td><td class="r">${f(sb*1.1*N)}</td></tr></tbody>`;
+
+const acts=[
+['São Jorge Castle','Sat 13',17,1],
+['Belém Tower','Sun 14',8,1],
+['Jerónimos Monastery','Sun 14',12,1],
+['Pena Palace, Sintra','Mon 15',17,1],
+['Quinta da Regaleira, Sintra','Mon 15',14,1],
+['Tile Museum','Tue 16',8,0],
+['Fado dinner show','Tue 16',28,0],
+['Sunset sailing on the Tagus','Wed 17',27,0]
+];
+document.getElementById('acttab').innerHTML=`<thead><tr><th>Activity</th><th>Day</th><th class="r">Price (USD, incl. tax)</th><th>Status</th></tr></thead><tbody>`+
+acts.map(a=>`<tr><td>${esc(a[0])}</td><td style="white-space:nowrap">${esc(a[1])}</td><td class="r">${f(a[2])}</td><td><span class="${a[3]?'ok':'est'}">${a[3]?'Confirmed':'Estimate'}</span></td></tr>`).join('')+
+`<tr class="sum"><td>Total</td><td></td><td class="r">${f(acts.reduce((s,a)=>s+a[2],0))}</td><td></td></tr></tbody>`;
+
+const GF='https://www.google.com/travel/flights';
+const flightOpts=[
+{name:'Aer Lingus, New York to Dublin to Lisbon',detail:'Out Thu 6:10pm, land Fri 1:40pm (2-hour Dublin layover). Back Thu 7:00am, one stop, home 5:30pm.',price:590,total:'$590 fare, personal item only (a backpack under the seat)',fine:'Overnight flight out. A checked bag adds about $40 each way.',tags:[['Best value','acc'],['Cheapest plan','']],status:'est',date:'sample',site:'Google Flights',url:GF},
+{name:'Budget carrier, Newark to Boston to Lisbon',detail:'Out Fri 5:45am, land 11:30pm, 3-hour Boston layover (about 15 hr).',price:640,total:'$640 fare, carry-on included',fine:'Leaves from Newark (EWR), handy if you live on the south side.',tags:[],status:'est',date:'sample',site:'Google Flights',url:GF},
+{name:'TAP Air Portugal, JFK to Lisbon nonstop',detail:'About 7 hours. Out Thu 6:10pm, land Fri 8:20am. Back Thu 11:40am, home 3:25pm.',price:780,total:'$680 fare + $100 checked bags',fine:'Fare $680 + $100 for a checked bag both ways.',tags:[['Easy plan','']],status:'est',date:'sample',site:'the airline',url:'https://www.flytap.com'},
+{name:'Legacy carrier, JFK to Lisbon nonstop, flexible fare',detail:'Same timing as the nonstop above, with free changes.',price:910,total:'$910 fare, one bag included',skip:'Skip: costs more than the nonstop above for the same schedule.',tags:[],status:'est',date:'sample',site:'Google Flights',url:GF}
+];
+const flightTips=["Search all 4 seats in one booking. The cheapest fare class can sell out and split the group.","Compare on Google Flights, then book on the airline's own site so changes are easier.","Check both JFK and EWR before you decide."];
+const stayOpts=[
+{name:'Hostel, private 4-bed room',detail:'Baixa, a 4-minute walk to Rossio station. Free cancellation until May 5, 2028. Adults only.',price:280,total:'About $1,120 with tax',skip:'Cheapest, but shared bathrooms and quiet hours.',muted:1,tags:[],status:'est',date:'sample',site:'Booking.com',url:'https://www.booking.com'},
+{name:'Apartment, 2 bedrooms, Arroios',detail:'Near Arroios metro on the green line, 12 minutes to the centre by metro.',price:360,total:'About $1,440 with tax',fine:'Cheapest way to get a whole place to yourselves.',tags:[['Best value','acc'],['Cheapest plan','']],status:'est',date:'sample',site:'Airbnb',url:'https://www.airbnb.com'},
+{name:'Budget hotel, two double rooms, Baixa',detail:'Central, breakfast available. Free cancellation until May 8, 2028.',price:455,total:'About $1,820 with tax',fine:'Easiest if you want daily housekeeping.',tags:[],status:'est',date:'sample',site:'Booking.com',url:'https://www.booking.com'},
+{name:'Apartment, 2 bedrooms, Alfama',detail:'On a tram 28 street, a 5-minute walk to the castle. Free cancellation before May 1, 2028.',price:540,total:'About $2,160 with tax',fine:'Best location, steep stairs.',tags:[['Easy plan','']],status:'est',date:'sample',site:'Airbnb',url:'https://www.airbnb.com'},
+{name:'Boutique hotel, two doubles, Chiado',detail:'Rooftop bar, a block from the metro.',price:700,total:'About $2,800 with tax',skip:'Skip: costs more than both apartments.',tags:[],status:'est',date:'sample',site:'Booking.com',url:'https://www.booking.com'}
+];
+const stayTips=["Airbnb shows its taxes at checkout. Add about 10% for local taxes and a city tourist tax.","Both apartments set quiet hours from 10pm. Check the minimum booking age on each listing.","No hotel came in under the apartments for 4 people, except the hostel room."];
+const optHtml=(o,i)=>{const best=o.tags.some(t=>t[0]==='Best value');
+return `<li class="opt${best?' best':''}${o.skip&&!o.muted?' skip':''}"><div class="rk" aria-hidden="true">${i+1}</div><div><h4>${esc(o.name)}</h4><p class="dt">${esc(o.detail)}</p>${o.fine?`<p class="fp">${esc(o.fine)}</p>`:''}${o.skip?`<p class="sk">${esc(o.skip)}</p>`:''}</div><div class="pr"><b>${f(o.price)}</b><span>per person, all-in</span><span style="display:block">${esc(o.total)}</span></div><div class="meta">${o.tags.map(t=>`<span class="tag${t[1]?' '+t[1]:''}">${esc(t[0])}</span>`).join('')}<span class="${o.status}">${o.status==='ok'?'Confirmed':'Estimate'}, ${esc(o.date)}</span><a class="bt" href="${esc(o.url)}" target="_blank" rel="noopener">Book on ${esc(o.site)} &rarr;</a></div></li>`};
+document.getElementById('flightlist').innerHTML=flightOpts.map(optHtml).join('');
+document.getElementById('staylist').innerHTML=stayOpts.map(optHtml).join('');
+document.getElementById('flighttips').innerHTML=flightTips.map(t=>`<li>${esc(t)}</li>`).join('');
+document.getElementById('staytips').innerHTML=stayTips.map(t=>`<li>${esc(t)}</li>`).join('');
+
+const know=[
+['Everyone needs a passport','US citizens can visit Portugal for up to 90 days without a visa, but your passport must be valid for the whole stay. Check expiry dates now, and check whether an online travel authorisation is required by 2028.'],
+['Pack a backpack, skip bag fees','The cheapest plan assumes one personal item each. Basic fares often include only a bag that fits under the seat, and a carry-on caught at the gate costs extra. Seven days fits in a backpack if the apartment has a washer.'],
+['Check the booking age','Many rental sites let anyone 18 or older register, but some hosts set their own minimum. One person books on their own card. Respect the quiet hours and no-party rules.'],
+['Only book a legal rental','Short-term rentals in Portugal need a local accommodation licence number shown on the listing. Ask the host to confirm it before you pay.'],
+['Drinking age is 18','In Portugal you can buy and drink beer and wine at 18. Carry your passport or a copy when you go out.'],
+['Taxes and tips','Prices on menus usually include tax. Tipping is small: round up or leave about 5 to 10% at a sit-down place. A cover charge for bread and olives is optional, so say no if you don\'t want it. Lisbon adds a small per-night tourist tax to lodging.']
+];
+document.getElementById('know3').innerHTML=know.map(k=>`<div class="card"><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></div>`).join('');
+
+const src=[
+['Google Flights','https://www.google.com/travel/flights'],
+['TAP Air Portugal','https://www.flytap.com'],
+['Booking.com','https://www.booking.com'],
+['Airbnb','https://www.airbnb.com'],
+['Lisbon metro','https://www.metrolisboa.pt'],
+['Carris trams and buses','https://www.carris.pt'],
+['CP trains, Lisbon to Sintra','https://www.cp.pt'],
+['Parques de Sintra (Pena Palace, Regaleira)','https://www.parquesdesintra.pt'],
+['US State Department: Portugal travel advice','https://travel.state.gov'],
+['European Central Bank exchange rates','https://www.ecb.europa.eu']
+];
+document.getElementById('srcs').innerHTML=src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
