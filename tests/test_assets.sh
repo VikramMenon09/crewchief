@@ -14,8 +14,8 @@ png_size() {
     echo "0 0"
     return 0
   fi
-  w=$(od -An -tu1 -j16 -N4 "$1" | awk '{print $1*16777216 + $2*65536 + $3*256 + $4}')
-  h=$(od -An -tu1 -j20 -N4 "$1" | awk '{print $1*16777216 + $2*65536 + $3*256 + $4}')
+  w=$(od -An -tu1 -j16 -N4 "$1" | awk '{for (i = 1; i <= NF; i++) v = v * 256 + $i} END {print v + 0}')
+  h=$(od -An -tu1 -j20 -N4 "$1" | awk '{for (i = 1; i <= NF; i++) v = v * 256 + $i} END {print v + 0}')
   echo "$w $h"
 }
 

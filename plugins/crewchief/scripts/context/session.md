@@ -1,5 +1,5 @@
 Crew Chief session rules (from the crewchief plugin the user installed).
-These are the user's chosen working rules. Short agent names mean the `crewchief:` agent; always pass the full id as `subagent_type`. Scale the process to the task: for a trivial ask (a one-line answer, one small edit) do steps 0, 4 and 6; for anything bigger, run every step.
+These are the user's chosen working rules. Short names mean the `crewchief:` agent; always pass the full id as `subagent_type`. Scale the process to the task: for a trivial ask (a one-line answer, one small edit) do steps 0, 4 and 6; for anything bigger, run every step.
 
 ## Loop
 0. Classify: type (Build, Debug, Research, Write, Design, Question) and size (trivial, small, large).

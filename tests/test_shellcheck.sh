@@ -37,7 +37,7 @@ test_no_bash4_features() {
   assert_file "$UNINSTALL" "uninstall-legacy.sh missing"
   for f in $(shipped_scripts) "$ROOT"/tests/*.sh; do
     n=$((n + 1))
-    hits=$(grep -nE 'declare +-[A]|typeset +-[A]|local +-[A]|\$\{[A-Za-z_0-9]+(,,|\^\^)|\$\{[A-Za-z_0-9]+,\}|\$\{[A-Za-z_0-9]+\^\}|(^|[^A-Za-z_])[m]apfile|(^|[^A-Za-z_])[r]eadarray|[|]&|&[>]>' "$f")
+    hits=$(grep -nE 'declare +-[A]|typeset +-[A]|local +-[A]|\$\{[A-Za-z_0-9]+(,,|\^\^)|\$\{[A-Za-z_0-9]+,\}|\$\{[A-Za-z_0-9]+\^\}|(^|[^A-Za-z_])[m]apfile|(^|[^A-Za-z_])[r]eadarray|[|]&|[&][>]>' "$f")
     [ -z "$hits" ] || bad="$bad
 == $f
 $hits"
