@@ -38,6 +38,9 @@ First release as Crew Chief. The project was called claude-stack, and it was a s
 #### Changed
 - `write-like-me` ships as an empty template for your own voice.
 
+#### Security
+- `web-research` `fetch` only reads `http`/`https` pages on public addresses. It refuses `file://` and other schemes, and refuses localhost, private-network and link-local addresses (including the `169.254.169.254` cloud metadata endpoint) on the first URL, every redirect and browser sub-requests. `--allow-private` opts back in to private addresses. A refused URL exits 4.
+
 ### agent-board 0.2.0
 
 #### Changed
