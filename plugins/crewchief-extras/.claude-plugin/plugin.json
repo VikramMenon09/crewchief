@@ -1,0 +1,13 @@
+{
+  "name": "crewchief-extras",
+  "displayName": "Crew Chief Extras",
+  "version": "1.0.0",
+  "description": "Optional skills for Crew Chief: live web research with Scrapling, anti-AI-writing revision passes, and a writing-voice template.",
+  "author": { "name": "Vikram Menon", "url": "https://github.com/VikramMenon09" },
+  "homepage": "https://vikrammenon09.github.io/crewchief/",
+  "repository": "https://github.com/VikramMenon09/crewchief",
+  "license": "MIT",
+  "keywords": ["research", "writing", "scrapling"],
+  "icon": "./.claude-plugin/icon.png",
+  "engines": { "claude-code": ">=2.1.275" }
+}

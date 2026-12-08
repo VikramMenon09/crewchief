@@ -1,0 +1,14 @@
+{
+  "name": "agent-board",
+  "displayName": "Agent Board",
+  "version": "0.2.0",
+  "description": "A mod for Claude Code: a live pane listing the subagents working in this project, with their status and reports.",
+  "author": { "name": "Vikram Menon", "url": "https://github.com/VikramMenon09" },
+  "homepage": "https://vikrammenon09.github.io/crewchief/",
+  "repository": "https://github.com/VikramMenon09/crewchief",
+  "license": "MIT",
+  "keywords": ["mod", "agents", "dashboard"],
+  "icon": "./.claude-plugin/icon.png",
+  "engines": { "claude-code": ">=2.1.299" },
+  "types": "./types/index.d.ts"
+}
