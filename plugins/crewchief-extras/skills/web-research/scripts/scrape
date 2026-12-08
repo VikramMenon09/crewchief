@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Launcher for scrape.py: finds a Python that has Scrapling installed and runs
+# the helper with it, so it works no matter which python3 is first on PATH.
+#
+# Usage: scrape <search|fetch> ARGS...   (same arguments as scrape.py)
+#
+# Python candidates, in order:
+#   1. $CREWCHIEF_SCRAPLING_PYTHON
+#   2. <uv tool dir>/scrapling/bin/python  (if uv is on PATH)
+#   3. $HOME/.local/share/uv/tools/scrapling/bin/python
+# Exit 3 means Scrapling is not installed (callers fall back to WebSearch/WebFetch).
+set -u
+
+here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+
+candidates=()
+if [ -n "${CREWCHIEF_SCRAPLING_PYTHON:-}" ]; then
+  candidates+=("$CREWCHIEF_SCRAPLING_PYTHON")
+fi
+if command -v uv >/dev/null 2>&1; then
+  uvdir="$(uv tool dir 2>/dev/null || true)"
+  if [ -n "$uvdir" ]; then
+    candidates+=("$uvdir/scrapling/bin/python")
+  fi
+fi
+candidates+=("${HOME:-}/.local/share/uv/tools/scrapling/bin/python")
+
+for py in "${candidates[@]}"; do
+  [ -x "$py" ] || continue
+  if "$py" -I -c 'import scrapling.fetchers, bs4, markdownify' >/dev/null 2>&1; then
+    exec "$py" -I "$here/scrape.py" "$@"
+  fi
+done
+
+{
+  echo "web-research: Scrapling is not installed."
+  echo "Install it with:  uv tool install \"scrapling[ai]\"  then  scrapling install"
+  echo "Fall back to the built-in WebSearch and WebFetch tools."
+} >&2
+exit 3
