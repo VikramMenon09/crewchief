@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+      DISABLE_TELEMETRY: "1"
+      CREWCHIEF_REQUIRE_TOOLS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm install -g @anthropic-ai/claude-code@2.1.337
+      - run: claude --version
+      - run: sudo apt-get update && sudo apt-get install -y shellcheck jq
+      - run: bash tests/run.sh
