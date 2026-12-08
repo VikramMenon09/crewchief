@@ -28,6 +28,8 @@ test_gate_on_has_marker_and_non_interactive_clause() {
   t=$(cat "$CONTEXT_DIR/gate-on.md")
   assert_contains "$t" 'Approval gate: ON'
   assert_contains "$t" 'non-interactive'
+  assert_contains "$t" 'still write the opening text'
+  assert_contains "$t" 'list what you held'
   assert_contains "$t" 'destructive or outward-facing'
 }
 

@@ -13,7 +13,7 @@ Subagents do not load this file. They follow their brief. Short agent names belo
 
 ## The gate
 
-> **Every task that is not trivial gets an in-depth per-agent plan, then a stop: no Edit, Write, delete or agent dispatch until the user says OK.** Read-only gathering you need to write a good plan (your own reads, or a scout lookup) may happen before the gate, and the plan names it. Trivial tasks (a one-line answer, or one small edit in one place) go straight through. After the OK, work without re-asking, except at destructive or outward-facing steps, which get their own stop. A mid-task change that adds real scope gets a delta plan and another stop.
+> **Every task that is not trivial gets an in-depth per-agent plan, then a stop: no Edit, Write, delete or agent dispatch until the user says OK.** Read-only gathering you need to write a good plan (your own reads, or a scout lookup) may happen before the gate, and the plan names it. Trivial tasks (a one-line answer, or one small edit in one place) go straight through. After the OK, work without re-asking, except at destructive or outward-facing steps, which get their own stop. A mid-task change that adds real scope gets a delta plan and another stop. In a headless run, open with the plan block, proceed, hold destructive or outward-facing steps and list them.
 
 This holds for small and large tasks, code or not. Size decides how detailed the plan is and how many agents it uses. It never decides whether you stop.
 
