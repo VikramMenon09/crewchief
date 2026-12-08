@@ -89,8 +89,9 @@ These are estimates at about four characters per token, not measurements.
 | Rules (SessionStart hook) | Once per session, and again after each compaction | about 1,300 to 1,800 tokens, depending on the gate setting |
 | Short reminder (default) | Every prompt | about 100 tokens |
 | Full reminder | Every prompt | about 300 tokens |
+| Agent and skill descriptions | Every session | about 1,500 tokens (from `claude plugin details`) |
 
-The per-prompt hook in the old claude-stack setup repeated about 750 tokens (also an estimate). [TODO: real figures from `claude plugin details`]
+Each agent or skill also costs its full body when it runs: about 540 to 780 tokens per agent and about 4,600 for the playbook skill, according to `claude plugin details` for 1.0.0. That command lists the two hooks as "no model context cost", but these hooks do add text to the context, so add the first three rows to its figure. The per-prompt hook in the old claude-stack setup repeated about 750 tokens (an estimate).
 
 The bet is that a plan costs less than the wrong edit it prevents, and that a Haiku lookup costs less than an Opus one. I haven't benchmarked it, so I'm not quoting a saving.
 
