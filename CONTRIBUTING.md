@@ -67,4 +67,4 @@ Each plugin versions on its own. `version` lives only in that plugin's `plugin.j
 1. Bump `version` in `plugins/<p>/.claude-plugin/plugin.json`.
 2. Add an entry to `CHANGELOG.md`.
 3. Run `bash tests/run.sh` and the validator.
-4. Tag it with `claude plugin tag plugins/<p>`. This is an outward step: it publishes a tag, so only do it from merged code.
+4. Tag it with `claude plugin tag plugins/<p>`. That creates a local annotated git tag named `<name>--v<version>` (for example `crewchief--v1.0.0`). Adding `--push` pushes it, and that is the outward step, so only do it from merged code.

@@ -20,7 +20,7 @@ mk_legacy() {
   local d=$1 a s
   mkdir -p "$d/agents" "$d/hooks" "$d/skills" "$d/mods/agent-board/hooks"
   for a in $LEGACY_AGENTS; do
-    echo "legacy agents/$a.md" >"$d/agents/$a.md"
+    echo "legacy agents/$a.md: you are on a Manager-run team" >"$d/agents/$a.md"
   done
   echo "legacy hooks/claude-stack.sh" >"$d/hooks/claude-stack.sh"
   for s in $LEGACY_SKILLS; do
@@ -105,7 +105,7 @@ test_apply_moves_legacy_files_into_a_backup_folder() {
     assert_absent "$CD/$rel" "legacy path should have been moved"
     assert_exec_or_exists "$bk/$rel"
   done
-  assert_eq "legacy agents/scout.md" "$(cat "$bk/agents/scout.md")" "moved file content"
+  assert_eq "legacy agents/scout.md: you are on a Manager-run team" "$(cat "$bk/agents/scout.md")" "moved file content"
   assert_eq "legacy scrape.py" "$(cat "$bk/skills/web-research/scripts/scrape.py")" "nested file content"
 }
 
@@ -300,4 +300,81 @@ test_defaults_to_dot_claude_under_home() {
   run env -i PATH="$PATH" HOME="$h" bash "$UNINSTALL" --apply
   assert_rc 0 "$RC" "apply with default dir"
   assert_absent "$h/.claude/hooks/claude-stack.sh" "legacy hook moved from \$HOME/.claude"
+}
+
+test_apply_leaves_a_mixed_plugin_dirs_env_alone_and_says_so() {
+  local val="$CD/mods/agent-board:/somewhere/else/my-plugin"
+  setup
+  val="$CD/mods/agent-board:/somewhere/else/my-plugin"
+  jq --arg v "$val" '.env.CLAUDE_CODE_PLUGIN_DIRS = $v' "$TEST_TMP/settings.orig.json" >"$CD/settings.json"
+  unin --apply
+  assert_rc 0 "$RC" "apply with mixed plugin dirs"
+  assert_eq "$val" "$(jq -r '.env.CLAUDE_CODE_PLUGIN_DIRS' "$CD/settings.json")" "mixed value must be untouched"
+  assert_contains "$OUT$ERR" 'also lists other folders' "manual step message"
+  assert_contains "$OUT$ERR" 'by hand' "manual step message"
+  assert_eq 1 "$(jq -r '.env.KEEP_ME' "$CD/settings.json")"
+}
+
+test_apply_removes_a_plugin_dirs_env_with_whitespace_and_trailing_slash() {
+  setup
+  jq --arg v "  $CD/mods/agent-board/  " '.env.CLAUDE_CODE_PLUGIN_DIRS = $v' "$TEST_TMP/settings.orig.json" >"$CD/settings.json"
+  unin --apply
+  assert_rc 0 "$RC"
+  assert_eq false "$(jq '.env | has("CLAUDE_CODE_PLUGIN_DIRS")' "$CD/settings.json")"
+  assert_not_contains "$OUT$ERR" 'also lists other folders'
+}
+
+test_apply_keeps_a_symlinked_settings_json_a_symlink() {
+  local real=$TEST_TMP/dotfiles/settings.json mode_before mode_after
+  setup
+  mkdir -p "$TEST_TMP/dotfiles"
+  cp "$CD/settings.json" "$real"
+  chmod 644 "$real"
+  rm "$CD/settings.json"
+  ln -s "$real" "$CD/settings.json"
+  mode_before=$(ls -l "$real" | cut -c1-10)
+  unin --apply
+  assert_rc 0 "$RC" "apply with symlinked settings"
+  [ -L "$CD/settings.json" ] || fail "settings.json must still be a symlink"
+  assert_eq "$real" "$(readlink "$CD/settings.json")" "link target"
+  assert_eq 0 "$(jq '[.. | strings | select(contains("claude-stack.sh"))] | length' "$real")" "legacy hook left in the real file"
+  assert_eq opus "$(jq -r '.model' "$real")" "other keys kept in the real file"
+  assert_eq 1 "$(jq -r '.env.KEEP_ME' "$real")"
+  mode_after=$(ls -l "$real" | cut -c1-10)
+  assert_eq "$mode_before" "$mode_after" "mode of the real settings file"
+  assert_eq "-rw-r--r--" "$mode_after" "mode is still 0644"
+  assert_eq "" "$(ls -A "$CD" | grep '^\.uninstall-legacy' || true)" "no temp file left in the claude dir"
+}
+
+test_apply_leaves_no_temp_file_behind() {
+  setup
+  unin --apply
+  assert_rc 0 "$RC"
+  assert_eq "" "$(ls -A "$CD" | grep '^\.uninstall-legacy' || true)" "temp file left in the claude dir"
+}
+
+test_agent_file_without_the_marker_is_not_moved() {
+  local bk
+  setup
+  printf -- '---\nmodel: haiku\n---\n' >"$CD/agents/Explore.md"
+  unin --apply
+  assert_rc 0 "$RC"
+  assert_file "$CD/agents/Explore.md" "user's own Explore.md must stay"
+  assert_eq "model: haiku" "$(sed -n 2p "$CD/agents/Explore.md")" "content unchanged"
+  assert_contains "$OUT$ERR" 'skipped agents/Explore.md: not from claude-stack'
+  bk=$(backup_dir)
+  assert_absent "$bk/agents/Explore.md" "must not be in the backup"
+  assert_absent "$CD/agents/scout.md" "genuine legacy agents are still moved"
+}
+
+test_agent_file_with_the_marker_is_moved() {
+  local bk
+  setup
+  printf 'You are on a Manager-run team.\n' >"$CD/agents/Explore.md"
+  unin --apply
+  assert_rc 0 "$RC"
+  assert_absent "$CD/agents/Explore.md"
+  bk=$(backup_dir)
+  assert_file "$bk/agents/Explore.md" "moved to backup"
+  assert_not_contains "$OUT$ERR" 'skipped agents/Explore.md'
 }

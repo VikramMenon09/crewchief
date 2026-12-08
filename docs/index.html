@@ -130,10 +130,10 @@
         <h3>Prompt reminder size</h3>
         <dl>
           <dt>short <span class="mono" style="color:var(--amber)">(default)</span></dt><dd>About 100 tokens per prompt.</dd>
-          <dt>full</dt><dd>About 400 tokens per prompt.</dd>
+          <dt>full</dt><dd>About 300 tokens per prompt.</dd>
           <dt>off</dt><dd>No per-prompt reminder.</dd>
         </dl>
-        <p>The rules themselves load once per session and again after each compaction, about 1,500 to 1,800 tokens. All figures are estimates at roughly 4 characters per token.</p>
+        <p>The rules themselves load once per session and again after each compaction, about 1,300 to 1,800 tokens, depending on the gate setting. All figures are estimates at roughly 4 characters per token.</p>
       </div>
       <div class="card">
         <p class="mono k">gate</p>
@@ -152,12 +152,12 @@
     <ul class="limits">
       <li><strong>The gate is an instruction, not a lock.</strong> It is rules the model follows, not an enforced block. It works well; it is not a security boundary.</li>
       <li><strong>It cannot pick your main model.</strong> Run <code>/model opus</code> yourself. On other models, design and hard bugs still go to Opus agents.</li>
-      <li><strong>Opus agents need Opus access</strong> on your Claude plan.</li>
-      <li><strong>Built-in Explore is not overridden.</strong> A plugin cannot do that, so searches go to <code>crewchief:scout</code>.</li>
+      <li><strong>The architect, debugger and specialist run on the Opus tier.</strong> To avoid Opus for them, change <code>model:</code> in those agent files.</li>
+      <li><strong>Built-in Explore is not overridden.</strong> Plugin agents are namespaced, so searches go to <code>crewchief:scout</code>.</li>
       <li><strong>Hooks are bash.</strong> Windows needs Git Bash, and Windows is untested.</li>
       <li><strong>Web research needs Scrapling</strong> (an extras skill). Without it, the skill falls back to WebSearch and WebFetch.</li>
       <li><strong>Version floors.</strong> Core needs Claude Code 2.1.275 or later. The agent-board mod needs 2.1.299 or later, does not run in Desktop WSL or SSH sessions, and runs code with your permissions.</li>
-      <li><strong>Tested on Claude Code 2.1.337 and 2.1.339.</strong> Token numbers on this page are estimates.</li>
+      <li><strong>Tested on Claude Code 2.1.339; CI runs 2.1.337.</strong> Token numbers on this page are estimates.</li>
     </ul>
   </div>
 </section>

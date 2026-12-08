@@ -17,7 +17,7 @@ Inside a Claude Code session:
 /plugin install crewchief@crewchief
 ```
 
-Start a new session (or run `/reload-plugins`). The rules load at session start.
+Start a new session so the rules load. (`/reload-plugins` picks up file changes, but the session rules may not load until the next session.)
 
 From a shell instead, with an option set on the way in (the shell command never prompts):
 
@@ -86,11 +86,11 @@ These are estimates at about four characters per token, not measurements.
 
 | What | When | Estimate |
 |---|---|---|
-| Rules (SessionStart hook) | Once per session, and again after each compaction | about 1,500 to 1,800 tokens |
+| Rules (SessionStart hook) | Once per session, and again after each compaction | about 1,300 to 1,800 tokens, depending on the gate setting |
 | Short reminder (default) | Every prompt | about 100 tokens |
-| Full reminder | Every prompt | about 400 tokens |
+| Full reminder | Every prompt | about 300 tokens |
 
-The per-prompt hook in the old claude-stack setup repeated about 700 tokens (also an estimate). [TODO: real figures from `claude plugin details`]
+The per-prompt hook in the old claude-stack setup repeated about 750 tokens (also an estimate). [TODO: real figures from `claude plugin details`]
 
 The bet is that a plan costs less than the wrong edit it prevents, and that a Haiku lookup costs less than an Opus one. I haven't benchmarked it, so I'm not quoting a saving.
 
@@ -110,24 +110,24 @@ Both live in the same marketplace and both are optional.
 
 - **The gate is an instruction, not a block.** Nothing in the plugin stops Claude from editing before you answer. It is a rule in Claude's context, and a rule in context can be ignored. Claude Code's permission settings are what enforce anything.
 - **It can't set your model.** See "Put the Manager on Opus" above.
-- **It doesn't replace the built-in Explore agent.** A plugin can't. The rules send codebase searches to `crewchief:scout` instead. If you want Explore itself on Haiku, see the snippet below.
-- **Opus-tier agents need Opus access** on your plan.
+- **It doesn't replace the built-in Explore agent.** Plugin agents are namespaced (`crewchief:scout`), and only a user- or project-level agent named exactly `Explore` replaces the built-in one. The rules send codebase searches to `crewchief:scout` instead. If you want Explore itself on Haiku, see the snippet below.
+- **The architect, debugger and specialist run on the Opus tier.** If you'd rather not use Opus for them, change `model:` in those agent files or ask the Manager to route around them.
 - **`web-research` needs Scrapling** (`uv tool install "scrapling[ai]"`, then `scrapling install`). Without it, the skill falls back to WebSearch and WebFetch.
 - **The hooks are bash.** On Windows you need Git Bash. I haven't tested Windows.
 - **Version floors.** The core plugin needs Claude Code 2.1.275 or later. Mods need CLI 2.1.287, Desktop 2.1.286 or VS Code 2.1.299, and don't run in Desktop WSL or SSH sessions. `agent-board` declares 2.1.299.
-- **Tested on Claude Code 2.1.337 and 2.1.339.** Not on anything else.
+- **Tested on Claude Code 2.1.339; CI runs 2.1.337.** Not on anything else.
 - **No benchmarks.** I have no numbers showing this finishes tasks faster or cheaper than plain Claude Code, and I won't make some up.
 
 ## Optional: put Explore on Haiku
 
-Save this as `~/.claude/agents/Explore.md`. A user-level agent can override the built-in one; a plugin can't.
+Save this as `~/.claude/agents/Explore.md`. Plugin agents are namespaced, so only a user- or project-level agent named exactly `Explore` replaces the built-in one. This version keeps Bash but stays read-only.
 
 ```markdown
 ---
 name: Explore
 description: Read-only search agent for broad fan-out searches across many files. Runs on Haiku.
 model: haiku
-tools: Read, Grep, Glob
+disallowedTools: Write, Edit, NotebookEdit
 ---
 Search the codebase for what the caller asks for. Return file:line references and a short conclusion. Never edit anything.
 ```
@@ -143,11 +143,11 @@ claude plugin uninstall crewchief@crewchief
 Crew Chief is claude-stack, renamed and rebuilt as a plugin. If you ran the old `install.sh`, it copied files into `~/.claude`, and those will clash with the plugin. From a clone of this repo:
 
 ```bash
-bash scripts/uninstall-legacy.sh            # dry run: prints what it would move
-bash scripts/uninstall-legacy.sh --apply    # moves the files to a backup folder
+bash scripts/uninstall-legacy.sh            # dry run: prints what it would change
+bash scripts/uninstall-legacy.sh --apply    # applies it, with a backup
 ```
 
-It never deletes anything and never touches your `CLAUDE.md`. Take the old rules out of that file yourself, since the plugin now supplies them.
+With `--apply` it moves the old files into `~/.claude/backups/crewchief-migration-<timestamp>/` and never deletes anything or touches your `CLAUDE.md`. It also edits `settings.json`: it removes the old claude-stack prompt hook and the old agent-board `CLAUDE_CODE_PLUGIN_DIRS` entry, after saving a copy of `settings.json` in the same backup folder. A `CLAUDE_CODE_PLUGIN_DIRS` value that lists other folders is left alone, and the script tells you what to remove by hand. An `agents/Explore.md` that didn't come from claude-stack is skipped. Take the old rules out of that file yourself, since the plugin now supplies them.
 
 `install.sh` and `settings.json` are gone from the repo, and so is the `trip-planner` skill. The `fable-playbook` skill is now `crewchief:playbook`.
 

@@ -1,6 +1,6 @@
 # Crew Chief: Product Hunt launch kit
 
-Limits below were checked against the Product Hunt help center (Nov 2026). Counts are characters, spaces included.
+Limits below were checked against the Product Hunt help center (checked 2026-12-07). Counts are characters, spaces included.
 
 ## Name (limit 40)
 
@@ -32,7 +32,7 @@ Crew Chief is an open-source plugin for Claude Code. On any non-trivial task, Cl
 - **Logo:** `launch/assets/` PH thumbnail, 240x240 PNG or JPG (GIF animates only on hover; the first frame must work as a still). Max 2 MB.
 - **Video:** [TODO: real capture] Link a YouTube upload; Product Hunt takes video by link and YouTube is the safest.
 
-## Gallery (1270x760, at least 1 required, 3 to 5 recommended)
+## Gallery (1270x760, at least 1 required, 3 or more recommended)
 
 Every image must be a real screenshot or recording. Don't mock the Claude Code interface.
 
@@ -66,7 +66,7 @@ Post this as the first comment on launch day. Edit the bracketed parts.
 > - The gate is an instruction in Claude's context, not an enforced block. It can be ignored.
 > - A plugin can't set your main model, so you need to run /model opus yourself to get the full effect.
 > - I haven't benchmarked it. The token figures in the README are estimates, and I'm not claiming a speedup or a saving.
-> - I've tested it on Claude Code 2.1.337 and 2.1.339. Windows is untested.
+> - I've tested it on Claude Code 2.1.339 (CI runs 2.1.337). Windows is untested.
 >
 > What I'd like feedback on: does the gate stop at the right moments, or is it too eager? Which agent prompts wander? What would you cut from the roster? Bug reports and rough edges are welcome in the GitHub issues.
 >
@@ -81,16 +81,16 @@ No. It's an independent open-source plugin for Claude Code, made by one person.
 No. It's an instruction, so Claude can ignore it. Claude Code's permission settings are what enforce anything. The gate makes the stop the default behaviour, and you can turn it off with the `gate` option.
 
 **Does it save money?**
-I don't know. The rules cost roughly 1,500 to 1,800 tokens per session and about 100 per prompt on the default setting (estimates, not measurements), and the bet is that cheaper tiers on lookups and builds make up for it. I haven't benchmarked that, so I'm not claiming a saving.
+I don't know. The rules cost roughly 1,300 to 1,800 tokens per session, depending on the gate setting and about 100 per prompt on the default setting (estimates, not measurements), and the bet is that cheaper tiers on lookups and builds make up for it. I haven't benchmarked that, so I'm not claiming a saving.
 
 **Do I need Opus?**
-For the full effect, yes: run the main session on the Opus tier, and the three Opus-tier agents need Opus access on your plan. The plugin can't set your model for you.
+For the full effect, yes: run the main session on the Opus tier, and the architect, debugger and specialist run on the Opus tier. If you'd rather not use Opus for them, change `model:` in those agent files or ask the Manager to route around them. The plugin can't set your model for you.
 
 **Why 11 agents and not 100?**
 Each agent has a job, a model tier and a limit on what it may touch. A longer roster means more to route and more to review. If you can name an agent that earns its place, open an issue.
 
 **Does it replace the built-in Explore agent?**
-No. A plugin can't. Codebase searches go to `crewchief:scout`. The README has a snippet if you want Explore on Haiku too.
+No. Plugin agents are namespaced (`crewchief:scout`), and only a user- or project-level agent named exactly `Explore` replaces the built-in one. Codebase searches go to `crewchief:scout`. The README has a snippet if you want Explore on Haiku too.
 
 **Does it work on Windows?**
 The hooks are bash, so it needs Git Bash. I haven't tested it.
@@ -99,7 +99,7 @@ The hooks are bash, so it needs Git Bash. I haven't tested it.
 `crewchief-extras` adds web research with Scrapling (it needs `uv tool install "scrapling[ai]"` and `scrapling install`, or it falls back to WebSearch and WebFetch), anti-AI-writing passes and a voice template. `agent-board` is an experimental mod that shows a live pane of running subagents. A mod runs code with your permissions, so read it first.
 
 **I used the old claude-stack installer. Now what?**
-Run `scripts/uninstall-legacy.sh` from a clone of the repo. It's a dry run by default, `--apply` moves files to a backup folder, and it never deletes anything or touches your CLAUDE.md.
+Run `scripts/uninstall-legacy.sh` from a clone of the repo. It's a dry run by default, `--apply` moves the old files to a backup folder and edits `settings.json` (removing the old claude-stack prompt hook and the old agent-board `CLAUDE_CODE_PLUGIN_DIRS` entry, after saving a copy in the backup). It never deletes anything or touches your CLAUDE.md.
 
 ## Launch checklist
 
@@ -107,7 +107,7 @@ Before scheduling:
 
 - [ ] GitHub repo renamed to `VikramMenon09/crewchief` (the install lines in the README and here assume it)
 - [ ] GitHub Pages turned on for the `docs/` folder, and https://vikrammenon09.github.io/crewchief/ loads
-- [ ] `v1.0.0` tagged (`claude plugin tag plugins/crewchief`; an outward step, so do it yourself)
+- [ ] `crewchief--v1.0.0` tagged (`claude plugin tag plugins/crewchief` makes it locally; `--push` is the outward step, so do that yourself)
 - [ ] CI green on the default branch
 - [ ] Both install lines tested on a clean machine or an empty HOME
 - [ ] Real demo recorded: plan, stop, OK, routing, review

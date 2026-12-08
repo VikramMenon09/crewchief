@@ -20,15 +20,15 @@ First release as Crew Chief. The project was called claude-stack, and it was a s
 - Agents use the tier aliases `haiku`, `sonnet` and `opus`. The rules name tiers, never model versions.
 - `fable-playbook` is now `crewchief:playbook`.
 - The rules moved out of a global `CLAUDE.md` and into the hook. The root `CLAUDE.md` is now a short contributor guide.
-- The old per-prompt hook repeated about 700 tokens (estimate). The default reminder is about 100 (estimate).
+- The old per-prompt hook repeated about 750 tokens (estimate). The default reminder is about 100 (estimate).
 
 #### Removed
-- `agents/Explore.md`. A plugin can't override the built-in Explore agent, so codebase search goes to `crewchief:scout`, which takes over the quick, medium and very thorough breadth levels. An optional user-level override is in the README.
+- `agents/Explore.md`. Plugin agents are namespaced (`crewchief:scout`), and only a user- or project-level agent named exactly `Explore` replaces the built-in one, so a plugin can't override it. Codebase search goes to `crewchief:scout`, which takes over the quick, medium and very thorough breadth levels. An optional user-level override is in the README.
 - `install.sh` and `settings.json`. Install through `/plugin` instead.
 - The `trip-planner` skill.
 
 #### Migrating
-- If you ran the old installer, run `scripts/uninstall-legacy.sh` (dry run by default, `--apply` to move files to a backup folder). It never deletes and never touches `CLAUDE.md`.
+- If you ran the old installer, run `scripts/uninstall-legacy.sh` (dry run by default). With `--apply` it moves the old files to a backup folder, removes the old claude-stack prompt hook and the old agent-board `CLAUDE_CODE_PLUGIN_DIRS` entry from `settings.json` (after saving a copy of it in the same folder), and never deletes anything or touches `CLAUDE.md`.
 
 ### crewchief-extras 1.0.0
 

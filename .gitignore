@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 *.log
 .impeccable/
+
+# Claude Code agent worktrees (local only)
+.claude/worktrees/

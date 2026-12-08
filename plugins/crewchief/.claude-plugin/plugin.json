@@ -14,7 +14,7 @@
     "reminder": {
       "type": "string",
       "title": "Per-prompt reminder",
-      "description": "How much of the Crew Chief rules to repeat on every prompt: full (about 1,500 chars), short (about 400 chars) or off. The full rules always load at session start and after compaction.",
+      "description": "How much of the Crew Chief rules to repeat on every prompt: full (about 1,100 chars), short (about 330 chars) or off. The full rules always load at session start and after compaction.",
       "options": ["full", "short", "off"],
       "default": "short"
     },
