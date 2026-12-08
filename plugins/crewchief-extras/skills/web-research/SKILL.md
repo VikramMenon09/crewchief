@@ -5,22 +5,26 @@ description: Use for ANY research request — "research X", "look into", "find o
 
 # Web research with Scrapling (live, visible scraping)
 
-The user wants two things whenever they ask for research:
+Whenever research is requested, do two things:
 1. **Go wide and deep.** Don't settle for one search and a summary of snippets. Search from several angles, read the actual pages, follow promising links, and cross-check claims across sources.
-2. **Show the scrape as it happens.** The user wants to *see* what you're doing, not be told "I'm researching." Every search and every page fetch has to be visible in the chat (see "Live narration" below).
+2. **Show the scrape as it happens.** Make it visible: the user should *see* what you're doing, not be told "I'm researching." Every search and every page fetch has to be visible in the chat (see "Live narration" below).
 
 ## The tool
 
+Run it through the launcher, which finds the Python that has Scrapling installed:
+
 ```
-S=~/.claude/skills/web-research/scripts/scrape.py
+"${CLAUDE_PLUGIN_ROOT}/skills/web-research/scripts/scrape" <search|fetch> ARGS...
 ```
+
+Write the full quoted path in every Bash call (shell variables do not persist between calls).
 
 All commands print timestamped log lines (🔎 search, 🌐 fetch, ✅ ok, 🔁 retry in browser, 🚫 blocked, ❌ error, 📝 extracted) followed by page text between `===== PAGE n =====` markers.
 
 | Command | Use |
 |---|---|
-| `$S search "query" -n 10` | Web search (DuckDuckGo → Brave → Bing fallback). `--engine brave` for a second opinion. |
-| `$S fetch URL1 URL2 URL3` | Read pages. Auto mode: fast HTTP first, retries in a real headless browser if the page is JavaScript-rendered. |
+| `"${CLAUDE_PLUGIN_ROOT}/skills/web-research/scripts/scrape" search "query" -n 10` | Web search (DuckDuckGo → Brave → Bing fallback). `--engine brave` for a second opinion. |
+| `"${CLAUDE_PLUGIN_ROOT}/skills/web-research/scripts/scrape" fetch URL1 URL2 URL3` | Read pages. Auto mode: fast HTTP first, retries in a real headless browser if the page is JavaScript-rendered. |
 | `--grep "word1,word2"` | Keep only paragraphs mentioning those words. Use on long pages (Wikipedia, reports). |
 | `--selector "article"` | Keep only part of a page (CSS selector). |
 | `--links` | Also list the page's links, for following/crawling deeper. |
@@ -65,4 +69,10 @@ Scale effort to the question. A quick fact still gets at least one real page rea
 - **Don't get around blocks.** If a page shows 🚫 (bot wall, CAPTCHA, 403/429), skip it and note it in the log. Don't attempt CAPTCHA solving or log in anywhere. Try a different source or the WebSearch tool instead.
 - **Be polite to sites.** Don't hammer one domain with dozens of rapid requests. Batches of a few pages per site are fine.
 - No personal data compiling about private individuals.
-- If all search engines fail (exit code 2), fall back to the WebSearch tool for discovery, but still read the pages with `$S fetch`.
+- If all search engines fail (exit code 2), fall back to the WebSearch tool for discovery, but still read the pages with `"${CLAUDE_PLUGIN_ROOT}/skills/web-research/scripts/scrape" fetch`.
+
+## Setup and fallback
+
+The scripts need Scrapling, installed once with `uv tool install "scrapling[ai]"` and then `scrapling install`. Override the Python it uses with `CREWCHIEF_SCRAPLING_PYTHON`.
+
+If the launcher exits with code 3, Scrapling is not installed. Say so in one line (include the install command from its message), then use the built-in WebSearch and WebFetch tools instead, narrated the same way (searches, sources picked, a scrape log table, Sources count).

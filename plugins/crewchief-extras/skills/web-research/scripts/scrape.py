@@ -1,4 +1,4 @@
-#!__HOME__/.local/share/uv/tools/scrapling/bin/python -I
+#!/usr/bin/env python3
 """Scrapling-powered research helper with a live, step-by-step log.
 
 Usage:
@@ -13,12 +13,40 @@ followed live. Page content is printed between ===== PAGE ===== markers.
 import argparse
 import base64
 import logging
+import os
 import re
 import sys
 import time
 from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse
 
 logging.disable(logging.CRITICAL)  # silence Scrapling's own INFO chatter
+
+
+
+def _ensure_deps() -> None:
+    """Make sure Scrapling and friends import; re-exec under the uv tool Python if not."""
+    try:
+        import bs4  # noqa: F401
+        import markdownify  # noqa: F401
+        import scrapling.fetchers  # noqa: F401
+        return
+    except ImportError:
+        pass
+    if not os.environ.get("CREWCHIEF_SCRAPE_REEXEC"):
+        candidates = [os.environ.get("CREWCHIEF_SCRAPLING_PYTHON", ""),
+                      os.path.expanduser("~/.local/share/uv/tools/scrapling/bin/python")]
+        for py in candidates:
+            if (py and os.path.isfile(py) and os.access(py, os.X_OK)
+                    and os.path.realpath(py) != os.path.realpath(sys.executable)):
+                os.environ["CREWCHIEF_SCRAPE_REEXEC"] = "1"
+                os.execv(py, [py, "-I", os.path.abspath(__file__), *sys.argv[1:]])
+    print("web-research: Scrapling is not installed.\n"
+          "Install it with:  uv tool install \"scrapling[ai]\"  then  scrapling install\n"
+          "Fall back to the built-in WebSearch and WebFetch tools.", file=sys.stderr)
+    sys.exit(3)
+
+
+_ensure_deps()
 
 from bs4 import BeautifulSoup  # noqa: E402
 from markdownify import markdownify  # noqa: E402
