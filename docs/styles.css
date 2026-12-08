@@ -54,8 +54,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.02; l
 .cmd { display: flex; align-items: center; gap: .75rem; padding: .35rem .35rem .35rem 1rem; }
 .cmd + .cmd { border-top: 1px dashed var(--line); }
 .cmd .n { font: 700 .75rem/1 var(--mono); color: var(--amber); }
-.cmd code { flex: 1; min-width: 0; font-size: .92rem; overflow-x: auto; white-space: nowrap; padding: .8rem 0; scrollbar-width: none; }
-.cmd code::-webkit-scrollbar { display: none; }
+.cmd code { flex: 1; min-width: 0; font-size: .92rem; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; padding: .8rem 0; }
 .cmd code .p { color: var(--ink-2); user-select: none; }
 button.copy { font: 700 .75rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; min-width: 76px; min-height: 44px; padding: 0 .8rem; cursor: pointer; }
 button.copy:hover { border-color: var(--amber); color: var(--amber); }
@@ -134,7 +133,7 @@ footer p { margin: 0; }
 @media (max-width: 480px) {
   body { font-size: 1rem; }
   .cmd { flex-wrap: wrap; padding-bottom: .6rem; }
-  .cmd code { flex-basis: 100%; order: 2; padding: 0 .5rem .5rem 0; white-space: normal; word-break: break-all; }
+  .cmd code { flex-basis: 100%; order: 2; padding: 0 .5rem .5rem 0; }
   .install .label { flex-wrap: wrap; gap: .5rem; }
   .cmd .n { order: 1; flex: 1; }
   button.copy { order: 1; }
