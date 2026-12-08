@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew Chief: a plan, a stop for your OK, then the cheapest model that can do each job</title>
+<meta name="description" content="Crew Chief is an open-source plugin for Claude Code. A Manager session plans the work, waits for your approval, then routes each piece to a Haiku, Sonnet or Opus agent.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crew Chief: plan, stop for your OK, route to the right tier">
+<meta property="og:description" content="Open-source plugin for Claude Code. 11 agents on three model tiers and an approval gate before any work starts.">
+<meta property="og:image" content="https://vikrammenon09.github.io/crewchief/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crew Chief: plan, gate, route to three tiers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f100d">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Crew Chief, home"><img src="assets/icon.png" alt="" width="34" height="34">Crew Chief</a>
+    <nav aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#team" class="hide-sm">Team</a>
+      <a href="#limits" class="hide-sm">Limits</a>
+      <a href="https://github.com/VikramMenon09/crewchief">GitHub</a>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <div class="hero" id="top">
+    <div>
+      <h1>Plan first. <span class="amber">Stop</span> for your OK. Then route.</h1>
+      <p class="lede">Crew Chief is an open-source plugin for Claude Code. A Manager session writes the plan and <strong>waits for you</strong>. Once you approve, it hands each piece to the cheapest model tier that can do it well: Haiku to search, Sonnet to build, Opus to design and debug.</p>
+
+      <div class="install" role="group" aria-labelledby="install-h">
+        <div class="label"><span id="install-h">Install in a Claude Code session</span><span>2 commands</span></div>
+        <div class="cmd">
+          <span class="n" aria-hidden="true">01</span>
+          <code id="c1">/plugin marketplace add VikramMenon09/crewchief</code>
+          <button class="copy" type="button" data-target="c1" aria-label="Copy command 1: add the marketplace">Copy</button>
+        </div>
+        <div class="cmd">
+          <span class="n" aria-hidden="true">02</span>
+          <code id="c2">/plugin install crewchief@crewchief</code>
+          <button class="copy" type="button" data-target="c2" aria-label="Copy command 2: install the plugin">Copy</button>
+        </div>
+      </div>
+      <p class="hint">Needs Claude Code 2.1.275 or later. MIT licensed. <span id="copy-status" role="status" aria-live="polite"></span></p>
+    </div>
+
+    <svg class="flow" viewBox="0 0 480 400" role="img" aria-labelledby="flow-t flow-d">
+      <title id="flow-t">Plan, gate, route</title>
+      <desc id="flow-d">A plan line stops at an amber gate labelled "your OK". After approval it splits into three routes: Haiku for search and checks, Sonnet for build and review, Opus for design and hard bugs.</desc>
+      <text x="8" y="168" fill="#b4afa0" font-size="13" letter-spacing="2">PLAN</text>
+      <path d="M8 200H170" stroke="#ece7da" stroke-width="10" stroke-linecap="round"/>
+      <g class="pulse"><rect x="182" y="70" width="22" height="260" rx="11" fill="#ffb300"/></g>
+      <text x="193" y="52" fill="#ffb300" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">YOUR OK</text>
+      <g fill="none" stroke-width="10" stroke-linecap="round">
+        <path class="dash" d="M222 200C280 200 290 90 340 90H384" stroke="#7fd6a8"/>
+        <path class="dash" d="M222 200H384" stroke="#6ab7ff"/>
+        <path class="dash" d="M222 200C280 200 290 310 340 310H384" stroke="#ff7a59"/>
+      </g>
+      <circle cx="414" cy="90" r="20" fill="#7fd6a8"/>
+      <circle cx="418" cy="200" r="28" fill="#6ab7ff"/>
+      <circle cx="414" cy="310" r="38" fill="#ff7a59"/>
+      <g font-size="13" font-weight="700" letter-spacing="1.5">
+        <text x="414" y="62" fill="#7fd6a8" text-anchor="middle">HAIKU</text>
+        <text x="418" y="246" fill="#6ab7ff" text-anchor="middle">SONNET</text>
+        <text x="414" y="368" fill="#ff7a59" text-anchor="middle">OPUS</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Three moves, in this order</h2>
+    <p class="sub">Crew Chief adds rules and eleven agents to Claude Code. The main session becomes the Manager. It does not start real work until you say go.</p>
+    <ol class="steps">
+      <li><h3>Plan</h3><p>Anything bigger than a one-line answer gets a written plan first: who does what, which files, what &ldquo;done&rdquo; looks like. Small asks skip it.</p></li>
+      <li><h3>Stop</h3><p>The plan ends with a gate. No edits and no agents until you reply OK. If the scope grows mid-task, you get a delta plan and another stop.</p></li>
+      <li><h3>Route</h3><p>Each piece goes to the cheapest tier that can do it. Hard design and bugs go to Opus. Search and checks go to Haiku. The rest runs on Sonnet.</p></li>
+    </ol>
+    <ol class="loop" aria-label="The seven-step loop the rules follow">
+      <li><b>0</b>Classify</li><li><b>1</b>Understand</li><li><b>2</b>Gather</li><li class="stop"><b>3</b>Plan, then stop</li><li><b>4</b>Execute</li><li><b>5</b>Verify</li><li><b>6</b>Report</li>
+    </ol>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>Eleven agents, three price points</h2>
+    <p class="sub">A small roster on purpose. Each agent has one job, and the cost tracks the difficulty. Use the full id, like <code>crewchief:scout</code>, as the agent type.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Team table by tier">
+      <table>
+        <thead><tr><th scope="col">Tier</th><th scope="col">Agent</th><th scope="col">Use it for</th></tr></thead>
+        <tbody>
+          <tr class="haiku"><td rowspan="2"><span class="tier">Haiku<small>fast, cheapest</small></span></td><th scope="row">crewchief:scout</th><td class="use">Find files, search code, map an area. Read-only.</td></tr>
+          <tr class="haiku"><th scope="row">crewchief:fact-checker</th><td class="use">Check each claim, number or citation against its source.</td></tr>
+          <tr class="sonnet"><td rowspan="6"><span class="tier">Sonnet<small>the workhorse</small></span></td><th scope="row">crewchief:researcher</th><td class="use">Multi-source web research, every claim cited and dated.</td></tr>
+          <tr class="sonnet"><th scope="row">crewchief:builder</th><td class="use">Backend and script code to a clear spec.</td></tr>
+          <tr class="sonnet"><th scope="row">crewchief:frontend</th><td class="use">UI code, checked in a browser at desktop and phone width.</td></tr>
+          <tr class="sonnet"><th scope="row">crewchief:tester</th><td class="use">Write and run tests, reproduce bugs as failing tests.</td></tr>
+          <tr class="sonnet"><th scope="row">crewchief:reviewer</th><td class="use">Read-only diff review, high-confidence findings only.</td></tr>
+          <tr class="sonnet"><th scope="row">crewchief:writer</th><td class="use">Docs, messages and copy.</td></tr>
+          <tr class="opus"><td rowspan="3"><span class="tier">Opus<small>when it is hard</small></span></td><th scope="row">crewchief:architect</th><td class="use">Two or three options and a recommendation. Read-only.</td></tr>
+          <tr class="opus"><th scope="row">crewchief:debugger</th><td class="use">Bugs with an unknown cause: root cause first, then the smallest fix.</td></tr>
+          <tr class="opus"><th scope="row">crewchief:specialist</th><td class="use">Escalation: high-stakes or security-sensitive work, or what another agent failed at.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The main session works best on the Opus tier: run <code>/model opus</code>. A plugin cannot set the main model for you.</p>
+  </div>
+</section>
+
+<section id="options">
+  <div class="wrap">
+    <h2>Two dials, nothing else</h2>
+    <p class="sub">Set them at install, or later with <code>/plugin configure crewchief@crewchief</code>.</p>
+    <div class="two">
+      <div class="card">
+        <p class="mono k">reminder</p>
+        <h3>Prompt reminder size</h3>
+        <dl>
+          <dt>short <span class="mono" style="color:var(--amber)">(default)</span></dt><dd>About 100 tokens per prompt.</dd>
+          <dt>full</dt><dd>About 400 tokens per prompt.</dd>
+          <dt>off</dt><dd>No per-prompt reminder.</dd>
+        </dl>
+        <p>The rules themselves load once per session and again after each compaction, about 1,500 to 1,800 tokens. All figures are estimates at roughly 4 characters per token.</p>
+      </div>
+      <div class="card">
+        <p class="mono k">gate</p>
+        <h3>The approval stop</h3>
+        <p>On by default. Non-trivial work gets a plan, then waits for your OK before any edit or agent runs.</p>
+        <p>Turn it off if you want the routing and the rules without the stop.</p>
+      </div>
+    </div>
+    <p class="extras">Optional add-ons from the same marketplace: <code>/plugin install crewchief-extras@crewchief</code> (research and writing skills) and <code>/plugin install agent-board@crewchief</code> (an experimental live board of agent activity).</p>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>Honest limits: what it does not do</h2>
+    <ul class="limits">
+      <li><strong>The gate is an instruction, not a lock.</strong> It is rules the model follows, not an enforced block. It works well; it is not a security boundary.</li>
+      <li><strong>It cannot pick your main model.</strong> Run <code>/model opus</code> yourself. On other models, design and hard bugs still go to Opus agents.</li>
+      <li><strong>Opus agents need Opus access</strong> on your Claude plan.</li>
+      <li><strong>Built-in Explore is not overridden.</strong> A plugin cannot do that, so searches go to <code>crewchief:scout</code>.</li>
+      <li><strong>Hooks are bash.</strong> Windows needs Git Bash, and Windows is untested.</li>
+      <li><strong>Web research needs Scrapling</strong> (an extras skill). Without it, the skill falls back to WebSearch and WebFetch.</li>
+      <li><strong>Version floors.</strong> Core needs Claude Code 2.1.275 or later. The agent-board mod needs 2.1.299 or later, does not run in Desktop WSL or SSH sessions, and runs code with your permissions.</li>
+      <li><strong>Tested on Claude Code 2.1.337 and 2.1.339.</strong> Token numbers on this page are estimates.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>MIT licensed. Free and open source.</p>
+    <p><a href="https://github.com/VikramMenon09/crewchief">github.com/VikramMenon09/crewchief</a></p>
+    <p>Independent project. Not made by or affiliated with Anthropic.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var status = document.getElementById('copy-status');
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.querySelectorAll('button.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = document.getElementById(btn.dataset.target).textContent.trim();
+      function done(ok) {
+        btn.textContent = ok ? 'Copied' : 'Select it';
+        btn.dataset.done = ok ? 'true' : 'false';
+        status.textContent = ok ? 'Copied to clipboard.' : 'Copy failed. Select the command and copy it by hand.';
+        setTimeout(function () { btn.textContent = 'Copy'; btn.dataset.done = ''; status.textContent = ''; }, 2000);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+      } else { done(fallback(text)); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

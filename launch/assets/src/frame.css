@@ -1,0 +1,20 @@
+:root{--bg:#0f100d;--bg2:#161712;--line:#2a2b24;--ink:#ece7da;--ink2:#b4afa0;--amber:#ffb300;--haiku:#7fd6a8;--sonnet:#6ab7ff;--opus:#ff7a59;
+--display:"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",sans-serif;--body:Charter,"Iowan Old Style",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:22px/1.5 var(--body);background-image:radial-gradient(circle at 1px 1px,#1f201a 1px,transparent 0);background-size:28px 28px}
+.f{position:relative;padding:56px 64px;display:flex;flex-direction:column}
+.g{width:1270px;height:760px}.o{width:1200px;height:630px}
+h1,h2{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;margin:0;letter-spacing:-.01em}
+h1{font-size:92px}h2{font-size:64px}
+.a{color:var(--amber)}.mono{font-family:var(--mono)}
+.sub{color:var(--ink2);font-size:25px;margin:18px 0 0;max-width:30em}
+.mark{position:absolute;right:56px;bottom:40px;font:600 22px var(--mono);color:var(--ink2);letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.tier{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:26px 28px;flex:1}
+.tier .n{font:800 56px/1 var(--display);text-transform:uppercase;color:var(--c)}
+.tier .p{font:600 16px var(--mono);color:var(--ink2);margin:6px 0 18px}
+.tier li{font:600 20px/1.35 var(--mono);list-style:none;margin:0 0 10px}
+.tier ul{padding:0;margin:0}
+.haiku{--c:var(--haiku)}.sonnet{--c:var(--sonnet)}.opus{--c:var(--opus)}
+.cmd{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:22px 28px;font:600 29px var(--mono);margin-top:22px}
+.cmd b{color:var(--amber);margin-right:18px}

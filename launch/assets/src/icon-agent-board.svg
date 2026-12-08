@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Agent board icon: three columns of cards in tier colors">
+  <rect width="1024" height="1024" fill="#0f100d"/>
+  <rect x="64" y="64" width="896" height="896" rx="176" fill="none" stroke="#2a2b24" stroke-width="8"/>
+  <rect x="190" y="250" width="180" height="524" rx="36" fill="#1a1b16" stroke="#7fd6a8" stroke-width="14"/>
+  <rect x="422" y="250" width="180" height="524" rx="36" fill="#1a1b16" stroke="#6ab7ff" stroke-width="14"/>
+  <rect x="654" y="250" width="180" height="524" rx="36" fill="#1a1b16" stroke="#ff7a59" stroke-width="14"/>
+  <rect x="222" y="290" width="116" height="84" rx="16" fill="#7fd6a8"/>
+  <rect x="222" y="402" width="116" height="84" rx="16" fill="#7fd6a8" opacity=".55"/>
+  <rect x="454" y="290" width="116" height="140" rx="16" fill="#6ab7ff"/>
+  <rect x="454" y="458" width="116" height="84" rx="16" fill="#6ab7ff" opacity=".55"/>
+  <rect x="686" y="290" width="116" height="220" rx="16" fill="#ff7a59"/>
+  <rect x="150" y="806" width="724" height="40" rx="20" fill="#ffb300"/>
+</svg>
