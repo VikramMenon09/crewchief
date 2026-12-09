@@ -1,20 +1,45 @@
-:root{--bg:#0f100d;--bg2:#161712;--line:#2a2b24;--ink:#ece7da;--ink2:#b4afa0;--amber:#ffb300;--haiku:#7fd6a8;--sonnet:#6ab7ff;--opus:#ff7a59;
---display:"Avenir Next Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",sans-serif;--body:Charter,"Iowan Old Style",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+/* Launch images in the site's look: white, #111 ink, system sans, tier dots as the only colour. Sized for small carousels and link cards. */
+:root{--bg:#fff;--ink:#111;--ink2:#595959;--line:#e6e6e6;--panel:#f5f5f5;--haiku:#2fa36b;--sonnet:#3b82f6;--opus:#f0654a;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden}
-body{font:22px/1.5 var(--body);background-image:radial-gradient(circle at 1px 1px,#1f201a 1px,transparent 0);background-size:28px 28px}
-.f{position:relative;padding:56px 64px;display:flex;flex-direction:column}
+body{font:400 30px/1.4 var(--sans)}
+.f{display:flex;flex-direction:column;padding:64px 80px}
 .g{width:1270px;height:760px}.o{width:1200px;height:630px}
-h1,h2{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;margin:0;letter-spacing:-.01em}
-h1{font-size:92px}h2{font-size:64px}
-.a{color:var(--amber)}.mono{font-family:var(--mono)}
-.sub{color:var(--ink2);font-size:25px;margin:18px 0 0;max-width:30em}
-.mark{position:absolute;right:56px;bottom:40px;font:600 22px var(--mono);color:var(--ink2);letter-spacing:.08em;display:flex;align-items:center;gap:12px}
-.tier{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:26px 28px;flex:1}
-.tier .n{font:800 56px/1 var(--display);text-transform:uppercase;color:var(--c)}
-.tier .p{font:600 16px var(--mono);color:var(--ink2);margin:6px 0 18px}
-.tier li{font:600 20px/1.35 var(--mono);list-style:none;margin:0 0 10px}
-.tier ul{padding:0;margin:0}
+h1,h2{margin:0;font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1,h2{font-size:72px}
+.sub{color:var(--ink2);font-size:30px;margin:20px 0 0;max-width:30em;text-wrap:pretty}
+.mono{font-family:var(--mono)}
+.brand{display:flex;align-items:center;gap:16px;font-weight:600;font-size:30px;letter-spacing:-.01em}
+.brand img{height:26px;width:auto;display:block}
+.end{margin-top:auto}
+.dot{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--c);flex:none}
 .haiku{--c:var(--haiku)}.sonnet{--c:var(--sonnet)}.opus{--c:var(--opus)}
-.cmd{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:22px 28px;font:600 29px var(--mono);margin-top:22px}
-.cmd b{color:var(--amber);margin-right:18px}
+.rows{margin-top:36px}
+.row{display:grid;grid-template-columns:330px 1fr;gap:32px;align-items:center;padding:22px 0;border-top:2px solid var(--line)}
+.row:last-child{border-bottom:2px solid var(--line)}
+.row .n{display:flex;align-items:center;gap:18px;font-size:40px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.row .p{color:var(--ink2);font-size:28px;margin:4px 0 0 42px;font-weight:400;letter-spacing:0}
+.row ul{display:grid;grid-template-columns:20ch 1fr;gap:6px 32px;list-style:none;margin:0;padding:0;font:400 28px/1.4 var(--mono)}
+.cmds{margin-top:44px;display:flex;flex-direction:column;gap:20px}
+.cmd{display:flex;align-items:center;gap:28px;background:var(--panel);border-radius:16px;padding:28px 36px;font:400 32px/1.2 var(--mono)}
+.cmd b{font:400 28px var(--sans);color:var(--ink2);width:20px}
+.note{color:var(--ink2);font-size:28px;margin:32px 0 0}
+.dots{display:flex;align-items:center;gap:14px}
+.dots .dot{width:var(--s);height:var(--s)}
+.hold{align-items:center;justify-content:center;text-align:center;margin:0;border:3px dashed #b5b5b5;border-radius:16px}
+.hold h2{max-width:14em}
+.hold .sub{max-width:24em}
+.pill{margin:0 0 28px;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 28px;font-weight:500;font-size:28px;line-height:1.4}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+.foot .sub{margin:20px 0 0}
+.dots .dot:nth-child(1){--s:22px}.dots .dot:nth-child(2){--s:34px}.dots .dot:nth-child(3){--s:48px}
+.dots{padding-bottom:8px}
+.g .foot .dots{align-self:center;padding:0}
+.hold{width:1222px;height:712px;margin:24px}
+/* frames with no tier named carry no colour; give the type the room the dots used to take */
+.o h1{font-size:88px}
+.i h2{font-size:88px}
+.i .cmds{margin-top:56px;gap:24px}
+.i .cmd{padding:36px 40px;font-size:34px}
+.i .note{margin-top:36px}

@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Crew Chief icon: one line stops at an amber gate, then splits to three tiers">
-  <rect width="1024" height="1024" fill="#0f100d"/>
-  <rect x="64" y="64" width="896" height="896" rx="176" fill="none" stroke="#2a2b24" stroke-width="8"/>
-  <path d="M150 512H372" stroke="#ece7da" stroke-width="44" stroke-linecap="round"/>
-  <rect x="396" y="236" width="76" height="552" rx="38" fill="#ffb300"/>
-  <g fill="none" stroke-width="44" stroke-linecap="round">
-    <path d="M498 512C580 512 600 316 690 316H760" stroke="#7fd6a8"/>
-    <path d="M498 512H748" stroke="#6ab7ff"/>
-    <path d="M498 512C580 512 600 708 690 708H736" stroke="#ff7a59"/>
-  </g>
-  <circle cx="820" cy="316" r="38" fill="#7fd6a8"/>
-  <circle cx="824" cy="512" r="58" fill="#6ab7ff"/>
-  <circle cx="816" cy="708" r="78" fill="#ff7a59"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Crew Chief icon: a tall bar followed by three dots of growing size, white on near-black"><rect width="1024" height="1024" rx="224" fill="#111"/><g fill="#fff"><rect x="185.6" y="336" width="84.5" height="352" rx="42.2"/><circle cx="368.6" cy="512" r="52.8"/><circle cx="532.3" cy="512" r="79.2"/><circle cx="748.8" cy="512" r="105.6"/></g></svg>

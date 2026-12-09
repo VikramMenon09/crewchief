@@ -61,3 +61,25 @@ test_launch_assets_include_thumbnail_and_three_gallery_frames() {
   [ "$thumbs" -ge 1 ] || fail "no 240x240 PNG thumbnail in launch/assets"
   [ "$frames" -ge 3 ] || fail "found $frames PNGs of 1270x760 in launch/assets; need at least 3"
 }
+
+test_favicons_exist_at_their_sizes_and_are_linked() {
+  local t
+  t=$(cat "$ROOT/docs/index.html")
+  assert_file "$ROOT/docs/assets/favicon.svg"
+  assert_eq "16 16" "$(png_size "$ROOT/docs/assets/favicon-16.png")" "favicon-16.png size"
+  assert_eq "32 32" "$(png_size "$ROOT/docs/assets/favicon-32.png")" "favicon-32.png size"
+  assert_contains "$t" 'href="assets/favicon.svg"' "site links the SVG favicon"
+  assert_contains "$t" 'href="assets/favicon-16.png"' "site links the 16px favicon"
+  # The 1024px tile turns to a blob at tab size; it may only be the touch icon.
+  assert_not_contains "$t" 'rel="icon" href="assets/icon.png"' "1024px tile used as the tab icon"
+}
+
+test_every_launch_image_has_a_source_and_a_render_line() {
+  # A PNG with no line in render.sh is hand-made and will drift from its source.
+  local f name
+  assert_file "$ROOT/launch/assets/render.sh"
+  for f in "$ROOT"/launch/assets/*.png "$ROOT"/docs/assets/*.png; do
+    name=$(basename "$f" .png)
+    assert_contains "$(cat "$ROOT/launch/assets/render.sh")" "$name" "render.sh does not render $name.png"
+  done
+}
