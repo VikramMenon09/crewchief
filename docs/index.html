@@ -36,6 +36,7 @@
 <main id="main">
 <section class="hero col" id="top">
   <h1>Crew Chief makes Claude Code plan first, stop for your OK, then route the work.</h1>
+  <div class="hero-side">
   <p class="lead">An open-source plugin for Claude Code. It plans, waits for your OK, then routes each job to the cheapest capable model.</p>
 
   <div class="install" role="group" aria-label="Install in a Claude Code session">
@@ -50,6 +51,7 @@
   </div>
   <p class="actions"><a class="pill" href="https://github.com/VikramMenon09/crewchief">View on GitHub</a></p>
   <p class="hint">Needs Claude Code 2.1.275 or later. MIT licensed. <span id="copy-status" role="status" aria-live="polite"></span></p>
+  </div>
 
   <dl class="stats">
     <div><dt>11</dt><dd>agents</dd></div>
@@ -59,8 +61,10 @@
 </section>
 
 <section id="how" class="col">
-  <h2>Three moves, in this order</h2>
-  <p>Crew Chief adds rules and eleven agents to Claude Code. The main session becomes the Manager. It does not start real work until you say go.</p>
+  <div class="head">
+    <h2>Three moves, in this order</h2>
+    <p>Crew Chief adds rules and eleven agents to Claude Code. The main session becomes the Manager. It does not start real work until you say go.</p>
+  </div>
   <ol class="steps">
     <li><strong>Plan.</strong> Anything bigger than a one-line answer gets a written plan first: who does what, which files, what &ldquo;done&rdquo; looks like. Small asks skip it.</li>
     <li><strong>Stop.</strong> The plan ends with a gate. No edits and no agents until you reply OK. If the scope grows mid-task, you get a delta plan and another stop.</li>
@@ -72,7 +76,7 @@
 </section>
 
 <section id="team" class="wide">
-  <div class="col-in">
+  <div class="col-in head">
     <h2>Eleven agents, three price points</h2>
     <p>A small roster on purpose. Each agent has one job, and the cost tracks the difficulty. Use the full id, like <code>crewchief:scout</code>, as the agent type.</p>
   </div>
@@ -100,8 +104,12 @@
 </section>
 
 <section id="options" class="col">
-  <h2>Two dials, nothing else</h2>
-  <p>Set them at install, or later with <code>/plugin configure crewchief@crewchief</code>.</p>
+  <div class="head">
+    <h2>Two dials, nothing else</h2>
+    <p>Set them at install, or later with <code>/plugin configure crewchief@crewchief</code>.</p>
+  </div>
+  <div class="optgrid">
+  <div class="opt">
   <h3>Prompt reminder size</h3>
   <dl class="opts">
     <dt>short <span class="soft">(default)</span></dt><dd>About 100 tokens per prompt.</dd>
@@ -109,10 +117,14 @@
     <dt>off</dt><dd>No per-prompt reminder.</dd>
   </dl>
   <p>The rules themselves load once per session and again after each compaction, about 1,300 to 1,800 tokens, depending on the gate setting. All figures are estimates at roughly 4 characters per token.</p>
+  </div>
+  <div class="opt">
   <h3>The approval stop</h3>
   <p>On by default. Non-trivial work gets a plan, then waits for your OK before any edit or agent runs.</p>
   <p>Turn it off if you want the routing and the rules without the stop.</p>
+  </div>
   <p class="extras">Optional add-ons from the same marketplace: <code>/plugin install crewchief-extras@crewchief</code> (research and writing skills) and <code>/plugin install agent-board@crewchief</code> (an experimental live board of agent activity).</p>
+  </div>
 </section>
 
 <section id="limits" class="col">
