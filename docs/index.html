@@ -70,6 +70,10 @@
     <li><strong>Stop.</strong> The plan ends with a gate. No edits and no agents until you reply OK. If the scope grows mid-task, you get a delta plan and another stop.</li>
     <li><strong>Route.</strong> Each piece goes to the cheapest tier that can do it. Hard design and bugs go to Opus. Search and checks go to Haiku. The rest runs on Sonnet.</li>
   </ol>
+  <figure class="shot">
+    <img src="assets/mock-1-plan-and-stop.png" width="1270" height="760" loading="lazy" decoding="async" alt="Claude Code terminal: a five-row plan for &ldquo;add CSV export&rdquo;, then &ldquo;Gate: stopping here for your OK&rdquo; and an OK being typed.">
+    <figcaption>Illustration of a plan and its stop: nothing runs until you reply OK.</figcaption>
+  </figure>
   <ol class="loop" aria-label="The seven-step loop the rules follow">
     <li><b>0</b> Classify</li><li><b>1</b> Understand</li><li><b>2</b> Gather</li><li class="stop"><b>3</b> Plan, then stop</li><li><b>4</b> Execute</li><li><b>5</b> Verify</li><li><b>6</b> Report</li>
   </ol>
@@ -80,6 +84,10 @@
     <h2>Eleven agents, three price points</h2>
     <p>A small roster on purpose. Each agent has one job, and the cost tracks the difficulty. Use the full id, like <code>crewchief:scout</code>, as the agent type.</p>
   </div>
+  <figure class="shot">
+    <img src="assets/mock-2-routing.png" width="1270" height="760" loading="lazy" decoding="async" alt="One plan card branching to three tier cards: Haiku, Sonnet and Opus, each listing its agents.">
+    <figcaption>Illustration of one plan routed to the three tiers.</figcaption>
+  </figure>
   <div class="tablewrap">
     <table>
       <thead><tr><th scope="col">Tier</th><th scope="col">Agent</th><th scope="col">Use it for</th></tr></thead>
@@ -101,6 +109,10 @@
   <div class="col-in">
     <p class="note">The main session works best on the Opus tier: run <code>/model opus</code>. A plugin cannot set the main model for you.</p>
   </div>
+  <figure class="shot">
+    <img src="assets/mock-4-one-model-vs-crew.png" width="1270" height="760" loading="lazy" decoding="async" alt="Five jobs on one model in a single list, then the same jobs sorted across Haiku, Sonnet and Opus.">
+    <figcaption>Illustration of the same five jobs on one model, and sorted across three tiers.</figcaption>
+  </figure>
 </section>
 
 <section id="options" class="col">
@@ -124,6 +136,10 @@
   <p>Turn it off if you want the routing and the rules without the stop.</p>
   </div>
   <p class="extras">Optional add-ons from the same marketplace: <code>/plugin install crewchief-extras@crewchief</code> (research and writing skills) and <code>/plugin install agent-board@crewchief</code> (an experimental live board of agent activity).</p>
+  <figure class="shot">
+    <img src="assets/mock-3-agent-board.png" width="1270" height="760" loading="lazy" decoding="async" alt="An Agent board panel beside a Claude Code window: 2 agents running, 3 done, 0 failed, each with its time.">
+    <figcaption>Illustration of the optional, experimental agent-board add-on: a live pane of running and finished agents.</figcaption>
+  </figure>
   </div>
 </section>
 
