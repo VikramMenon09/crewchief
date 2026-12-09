@@ -66,6 +66,10 @@ page gallery-1-plan-gate-route.html 1270 760 "$here/gallery-1-plan-gate-route.pn
 page gallery-2-team-by-tier.html 1270 760 "$here/gallery-2-team-by-tier.png"
 page gallery-3-install-one-command.html 1270 760 "$here/gallery-3-install-one-command.png"
 page gallery-4-PLACEHOLDER-real-screenshot.html 1270 760 "$here/gallery-4-PLACEHOLDER-real-screenshot.png"
+page mock-1-plan-and-stop.html 1270 760 "$here/mock-1-plan-and-stop.png"
+page mock-2-routing.html 1270 760 "$here/mock-2-routing.png"
+page mock-3-agent-board.html 1270 760 "$here/mock-3-agent-board.png"
+page mock-4-one-model-vs-crew.html 1270 760 "$here/mock-4-one-model-vs-crew.png"
 page thumb.html 240 240 "$here/thumbnail-240.png"
 
 svg "$here/icon.svg" 1024 "$root/docs/assets/icon.png"
