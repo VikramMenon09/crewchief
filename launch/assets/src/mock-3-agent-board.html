@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Agent board</title><link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="mock.css"><body><div class="m">
+<header class="hd"><div><h1>Watch the crew work.</h1><p class="sub">A live pane shows every running and finished agent.</p></div><div class="brand"><img src="../icon-mark.svg" alt="">Crew Chief</div></header>
+<div class="win chat" role="img" aria-label="Stylised chat window beside a live Agent board pane listing two running and three finished agents">
+<div class="bar"><i></i><i></i><i></i><b>Claude Code · illustration</b></div>
+<div class="body">
+<p class="u">add CSV export to the reports page</p>
+<p class="a">Playbook 0-3 · Classify, Understand, Plan: Build, large.</p>
+<ol class="pl"><li><span>1</span><span class="ag"><i class="dot haiku"></i>scout (Haiku)</span><span class="tk">Map src/reports/</span></li>
+<li><span>2</span><span class="ag"><i class="dot opus"></i>architect (Opus)</span><span class="tk">CSV streaming: options and a recommendation</span></li>
+<li><span>3</span><span class="ag"><i class="dot sonnet"></i>builder (Sonnet)</span><span class="tk">Add to_csv() beside the JSON serializer</span></li>
+<li><span>4</span><span class="ag"><i class="dot sonnet"></i>frontend (Sonnet)</span><span class="tk">Add the Export CSV button</span></li>
+<li><span>5</span><span class="ag"><i class="dot sonnet"></i>tester (Sonnet)</span><span class="tk">Empty-report test, run the full suite</span></li></ol>
+<p class="a">Parallel: 3 and 4 run together (different files).</p>
+<p class="a k">Gate: stopping here for your OK.</p>
+<p class="u">OK</p>
+<div class="chatin"></div>
+</div></div>
+<div class="win dk board">
+<div class="bar"><b>Agent board</b><span class="tag">Optional add-on · experimental</span></div>
+<div class="sum">2 running · 3 done · 0 failed</div>
+<div class="rw"><div class="l1"><em class="run">running</em>crewchief:tester · sonnet · 41s</div><div class="l2">Empty-report test, run the full suite</div></div>
+<div class="rw"><div class="l1"><em class="run">running</em>crewchief:frontend · sonnet · 1m 12s</div><div class="l2">Add the Export CSV button</div></div>
+<div class="rw"><div class="l1"><em class="ok">done</em>crewchief:builder · sonnet · 2m 05s</div><div class="l2">Add to_csv() beside the JSON serializer</div><div class="l3">Added to_csv(); 6 unit tests pass.</div></div>
+<div class="rw"><div class="l1"><em class="ok">done</em>crewchief:scout · haiku · 18s</div><div class="l2">Map src/reports/</div><div class="l3">3 files, serializer pattern in serialize.py.</div></div>
+<div class="rw"><div class="l1"><em class="ok">done</em>crewchief:architect · opus · 1m 40s</div><div class="l2">CSV streaming: options and a recommendation</div><div class="l3">Recommend streaming rows; spec attached.</div></div>
+</div>
+</div></body></html>
