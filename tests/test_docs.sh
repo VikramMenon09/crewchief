@@ -54,3 +54,26 @@ test_docs_site_is_static_and_ready_for_pages() {
   assert_file "$ROOT/docs/.nojekyll"
   assert_not_contains "$(cat "$ROOT/docs/index.html")" '<script src="http' "no third-party scripts"
 }
+
+test_link_preview_alt_text_matches_the_image() {
+  # The alt text went stale once when the image was redrawn; tie it to the image's source.
+  local headline
+  headline=$(sed -n 's/.*<h1[^>]*>\(.*\)<\/h1>.*/\1/p' "$ROOT/launch/assets/src/og.html")
+  [ -n "$headline" ] || fail "no <h1> found in launch/assets/src/og.html"
+  assert_contains "$(grep 'og:image:alt' "$ROOT/docs/index.html")" "$headline" "og:image:alt"
+}
+
+test_site_and_launch_sources_have_no_inline_styles() {
+  local f
+  for f in "$ROOT"/docs/index.html "$ROOT"/launch/assets/src/*.html; do
+    assert_not_contains "$(cat "$f")" ' style="' "$(basename "$f"): inline style"
+  done
+}
+
+test_tier_colour_only_where_a_tier_is_named() {
+  # Tier dots are the only colour and mean a model tier; no decorative use.
+  local f
+  for f in og.html gallery-3-install-one-command.html gallery-4-PLACEHOLDER-real-screenshot.html; do
+    assert_not_contains "$(cat "$ROOT/launch/assets/src/$f")" 'class="dot' "$f: tier dots with no tier named"
+  done
+}
