@@ -1,0 +1,10 @@
+{
+  "name": "crewchief",
+  "description": "Crew Chief: a plan-first, cost-routed agent team for Claude Code",
+  "owner": { "name": "Vikram Menon" },
+  "plugins": [
+    { "name": "crewchief", "source": "./plugins/crewchief", "description": "The Manager rules, the approval gate and an 11-agent team routed by cost" },
+    { "name": "crewchief-extras", "source": "./plugins/crewchief-extras", "description": "Optional skills: live web research with Scrapling, anti-AI-writing passes, a voice template" },
+    { "name": "agent-board", "source": "./plugins/agent-board", "description": "Optional mod: a live pane listing the subagents at work" }
+  ]
+}

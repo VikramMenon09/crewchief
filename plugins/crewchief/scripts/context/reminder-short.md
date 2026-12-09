@@ -1,0 +1,1 @@
+Crew Chief reminder: classify the task and size it. Trivial: just do it. Otherwise write the plan, route each piece to the cheapest agent tier that can do it (crewchief:<name>), review every agent report before relaying it, and verify before claiming done.

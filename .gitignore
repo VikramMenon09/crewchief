@@ -1,5 +1,5 @@
 .DS_Store
-mods/agent-board/.claude-plugin/types/
+plugins/agent-board/.claude-plugin/types/
 node_modules/
 settings.local.json
 backups/
@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 *.log
 .impeccable/
+
+# Claude Code agent worktrees (local only)
+.claude/worktrees/
