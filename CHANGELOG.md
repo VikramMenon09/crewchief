@@ -2,7 +2,7 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and each plugin is versioned on its own.
 
-## [1.0.0] - [TODO: release date]
+## [1.0.0] - 2026-12-08
 
 First release as Crew Chief. The project was called claude-stack, and it was a set of files you copied into `~/.claude`. It is now a Claude Code plugin marketplace with three plugins.
 
