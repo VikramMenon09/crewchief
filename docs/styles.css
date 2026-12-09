@@ -98,6 +98,11 @@ tbody td small { display: block; color: var(--ink-2); font-size: .8125rem; margi
 .extras { margin-top: 2rem; color: var(--ink-2); }
 .extras code, .col code { overflow-wrap: anywhere; }
 
+/* mockup figures: the image carries its own grey ground, so only a hairline and a radius frame it */
+.shot { margin: 2rem 0; }
+.shot img { display: block; width: 100%; max-width: 1270px; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+.shot figcaption { margin-top: .75rem; font-size: .8125rem; color: var(--ink-2); }
+
 /* limits */
 .limits { list-style: none; margin: 0; padding: 0; }
 .limits li { padding: 1rem 0; border-top: 1px solid var(--line); color: var(--ink-2); }
@@ -173,6 +178,8 @@ footer p { margin: 0; }
   .opts { display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; }
   .opts dt, .opts dd { margin: 0; padding: .3rem 0; }
   .opt:first-child { grid-row: span 2; }
+  .shot { margin-block: clamp(2.5rem, 4vw, 4rem); }
+  .optgrid .shot { grid-column: 1 / -1; margin-bottom: 0; }
   .extras { grid-column: 2; margin: clamp(2rem, 3vw, 3rem) 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
   /* limits: heading holds the left column, the list runs down the right */

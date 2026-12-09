@@ -83,3 +83,11 @@ test_every_launch_image_has_a_source_and_a_render_line() {
     assert_contains "$(cat "$ROOT/launch/assets/render.sh")" "$name" "render.sh does not render $name.png"
   done
 }
+
+test_site_mockups_are_byte_copies_of_the_launch_images() {
+  local n
+  for n in mock-1-plan-and-stop mock-2-routing mock-3-agent-board mock-4-one-model-vs-crew; do
+    assert_file "$ROOT/docs/assets/$n.png"
+    cmp -s "$ROOT/docs/assets/$n.png" "$ROOT/launch/assets/$n.png" || fail "docs/assets/$n.png differs from launch/assets/$n.png"
+  done
+}
