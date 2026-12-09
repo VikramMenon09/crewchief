@@ -1,0 +1,312 @@
+{
+  "bpm": 120,
+  "duration": 52,
+  "beats": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    6,
+    6.5,
+    7,
+    7.5,
+    8,
+    8.5,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    11.5,
+    12,
+    12.5,
+    13,
+    13.5,
+    14,
+    14.5,
+    15,
+    15.5,
+    16,
+    16.5,
+    17,
+    17.5,
+    18,
+    18.5,
+    19,
+    19.5,
+    20,
+    20.5,
+    21,
+    21.5,
+    22,
+    22.5,
+    23,
+    23.5,
+    24,
+    24.5,
+    25,
+    25.5,
+    26,
+    26.5,
+    27,
+    27.5,
+    28,
+    28.5,
+    29,
+    29.5,
+    30,
+    30.5,
+    31,
+    31.5,
+    32,
+    32.5,
+    33,
+    33.5,
+    34,
+    34.5,
+    35,
+    35.5,
+    36,
+    36.5,
+    37,
+    37.5,
+    38,
+    38.5,
+    39,
+    39.5,
+    40,
+    40.5,
+    41,
+    41.5,
+    42,
+    42.5,
+    43,
+    43.5,
+    44,
+    44.5,
+    45,
+    45.5,
+    46,
+    46.5,
+    47,
+    47.5,
+    48,
+    48.5,
+    49,
+    49.5,
+    50,
+    50.5,
+    51,
+    51.5
+  ],
+  "cues": [
+    {
+      "t": 0,
+      "name": "shot1_start"
+    },
+    {
+      "t": 0,
+      "name": "ticks_quarters"
+    },
+    {
+      "t": 4,
+      "name": "ticks_eighths"
+    },
+    {
+      "t": 5,
+      "name": "punchline-hit"
+    },
+    {
+      "t": 6,
+      "name": "shot2_start"
+    },
+    {
+      "t": 6,
+      "name": "sub_enter"
+    },
+    {
+      "t": 11,
+      "name": "ticks_out"
+    },
+    {
+      "t": 11.5,
+      "name": "tape_stop"
+    },
+    {
+      "t": 12,
+      "name": "shot3_start"
+    },
+    {
+      "t": 12,
+      "name": "kick_single"
+    },
+    {
+      "t": 14,
+      "name": "riser_start"
+    },
+    {
+      "t": 16,
+      "name": "shot4_start"
+    },
+    {
+      "t": 16,
+      "name": "plan_click_row1"
+    },
+    {
+      "t": 17,
+      "name": "plan_click_row2"
+    },
+    {
+      "t": 18,
+      "name": "plan_click_row3"
+    },
+    {
+      "t": 19,
+      "name": "plan_click_last_line"
+    },
+    {
+      "t": 20,
+      "name": "riser_cut"
+    },
+    {
+      "t": 20,
+      "name": "shot5_start"
+    },
+    {
+      "t": 20,
+      "name": "silence_start"
+    },
+    {
+      "t": 22,
+      "name": "silence_end"
+    },
+    {
+      "t": 22,
+      "name": "key_click_O"
+    },
+    {
+      "t": 22.5,
+      "name": "key_click_K"
+    },
+    {
+      "t": 23,
+      "name": "drop"
+    },
+    {
+      "t": 24,
+      "name": "shot6_start"
+    },
+    {
+      "t": 24,
+      "name": "kick_four_on_floor"
+    },
+    {
+      "t": 24,
+      "name": "chime_haiku"
+    },
+    {
+      "t": 28,
+      "name": "chime_sonnet"
+    },
+    {
+      "t": 32,
+      "name": "chime_opus"
+    },
+    {
+      "t": 35.5,
+      "name": "snare_roll"
+    },
+    {
+      "t": 36,
+      "name": "shot7_start"
+    },
+    {
+      "t": 36,
+      "name": "bass_enter"
+    },
+    {
+      "t": 36,
+      "name": "clap_1"
+    },
+    {
+      "t": 38,
+      "name": "clap_2"
+    },
+    {
+      "t": 40,
+      "name": "clap_3_kick_out"
+    },
+    {
+      "t": 40.5,
+      "name": "kick_back"
+    },
+    {
+      "t": 42,
+      "name": "clap_4"
+    },
+    {
+      "t": 43.5,
+      "name": "snare_fill"
+    },
+    {
+      "t": 44,
+      "name": "shot8_start"
+    },
+    {
+      "t": 44,
+      "name": "drums_out"
+    },
+    {
+      "t": 44,
+      "name": "pluck_1_bar"
+    },
+    {
+      "t": 44.5,
+      "name": "pluck_2_dot1"
+    },
+    {
+      "t": 45,
+      "name": "pluck_3_dot2"
+    },
+    {
+      "t": 45.5,
+      "name": "pluck_4_dot3"
+    },
+    {
+      "t": 46,
+      "name": "chord_soft"
+    },
+    {
+      "t": 48,
+      "name": "shot9_start"
+    },
+    {
+      "t": 48,
+      "name": "click_cmd1"
+    },
+    {
+      "t": 49,
+      "name": "click_cmd2"
+    },
+    {
+      "t": 49.5,
+      "name": "url-click"
+    },
+    {
+      "t": 50,
+      "name": "logo_hit"
+    },
+    {
+      "t": 52,
+      "name": "end"
+    }
+  ]
+}

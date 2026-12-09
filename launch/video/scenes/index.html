@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crew Chief launch film (stage)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="scenes.css">
+</head>
+<body>
+<!-- 1920x1080 stage. Every element is positioned by scenes.js as a pure function of the frame: window.seek(frame). -->
+<div id="stage">
+
+  <!-- Shot 1 (bars 1-3) -->
+  <section id="s1" class="scene">
+    <div id="log"><div id="prompt" class="mono"></div></div>
+    <h1 id="ae" class="big">Already editing.</h1>
+  </section>
+
+  <!-- Shot 2 (bars 4-6) -->
+  <section id="s2" class="scene">
+    <h1 id="ynsg" class="big">You never said go.</h1>
+  </section>
+
+  <!-- Shots 3, 4, 5 (bars 7-12): one continuous scene, the plan card is shared -->
+  <section id="s3" class="scene">
+    <div id="push">
+      <div id="plan">
+        <h1 id="pf" class="big"><span class="mk"><span>Plan</span></span><span class="mk"><span>first.</span></span></h1>
+        <div id="card">
+          <svg id="cardline" viewBox="0 0 1680 512" width="1680" height="512" aria-hidden="true"><rect id="cardrect" x="1" y="1" width="1678" height="510" rx="24" fill="none" stroke="#111" stroke-width="2" pathLength="1" stroke-dasharray="1 1"/></svg>
+          <div class="hdr"><span>Agent</span><span>Files</span><span>Done</span></div>
+          <div class="row"><span class="name mono">scout</span><span class="files"><i></i><i></i></span><span class="done"><i></i></span></div>
+          <div class="row"><span class="name mono">builder</span><span class="files"><i></i><i></i></span><span class="done"><i></i></span></div>
+          <div class="row"><span class="name mono">architect</span><span class="files"><i></i><i></i></span><span class="done"><i></i></span></div>
+        </div>
+        <div id="stops"></div>
+      </div>
+    </div>
+    <h1 id="wait" class="big">Waiting for your OK.</h1>
+    <div id="gate" class="mono"></div>
+    <div id="flash"></div>
+  </section>
+
+  <!-- Shot 6 (bars 13-18) -->
+  <section id="s6" class="scene">
+    <div id="tiers">
+      <div class="blk" id="t0"><div class="tw" style="color:var(--haiku)">Haiku</div><div class="td">Lookups.</div><div class="nm mono"><span>scout</span><span>fact-checker</span></div></div>
+      <div class="blk" id="t1"><div class="tw" style="color:var(--sonnet)">Sonnet</div><div class="td">Building.</div><div class="nm mono"><span>builder</span><span>frontend</span><span>researcher</span><span>reviewer</span><span>tester</span><span>writer</span></div></div>
+      <div class="blk" id="t2"><div class="tw" style="color:var(--opus)">Opus</div><div class="td">Design. Hard bugs.</div><div class="nm mono"><span>architect</span><span>debugger</span><span>specialist</span></div></div>
+    </div>
+  </section>
+
+  <!-- Shot 7 (bars 19-22) -->
+  <section id="s7" class="scene">
+    <div class="c7" id="c7a"><span class="num">11</span><span class="wd mk"><span>agents.</span></span></div>
+    <div class="c7" id="c7b"><span class="num">3</span><span class="wd mk"><span>tiers.</span></span></div>
+    <div class="c7" id="c7c"><span class="num">1</span><span class="wd mk"><span>plan before any work.</span></span></div>
+    <div class="c7 nonum" id="c7d"><span class="wd mk"><span>Every report</span></span><span class="wd mk"><span>checked.</span></span></div>
+  </section>
+
+  <!-- Shots 8 and 9 (bars 23-26): the logo lockup builds, then moves up for the install lines -->
+  <section id="s8" class="scene">
+    <svg id="logo" viewBox="-24 -24 716.8 400" width="716.8" height="400" aria-hidden="true"><g fill="#111"><rect id="lbar" x="0" y="0" width="84.5" height="352" rx="42.2"/><circle id="ld1" cx="183" cy="176" r="52.8"/><circle id="ld2" cx="346.7" cy="176" r="79.2"/><circle id="ld3" cx="563.2" cy="176" r="105.6"/></g></svg>
+    <div id="wm">Crew Chief</div>
+    <div id="sub">An open-source plugin for Claude Code.</div>
+    <div id="panel" class="mono"><div id="cmd1">/plugin marketplace add VikramMenon09/crewchief</div><div id="cmd2">/plugin install crewchief@crewchief</div></div>
+    <div id="url" class="mono">crewchief-bay.vercel.app</div>
+    <div id="free">Free. MIT licensed.</div>
+  </section>
+
+</div>
+<script src="scenes.js"></script>
+</body>
+</html>
