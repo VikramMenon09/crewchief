@@ -4,9 +4,7 @@ A plugin for Claude Code that plans first and stops for your OK. Then a Manager 
 
 On any task that isn't trivial, Claude writes a plan: who does what, which files each agent may touch, and what "done" looks like. Then it stops. No edits, no deletes and no agents start until you say OK. After that, Haiku agents do the lookups, Sonnet agents build and write, and Opus agents get the design calls and the hard bugs. The Manager (your main session) reads each report and spot-checks it before passing anything on.
 
-It is 11 agents, one playbook skill and two hooks. [TODO: Vikram, one or two sentences on why you built it]
-
-[TODO: real capture] A short recording or transcript of one gated task: the plan table, the stop, "OK", then the agents running.
+It is 11 agents, one playbook skill and two hooks. I kept finding Claude Code editing files before I'd agreed to the approach, so I wrote the stop in.
 
 ## Install
 
