@@ -10,7 +10,7 @@ manifest() { # plugin -> path
 test_plugin_versions_present_and_as_planned() {
   need jq
   assert_file "$(manifest crewchief)"
-  assert_eq 1.0.0 "$(jq -r '.version // "MISSING"' "$(manifest crewchief)")" "crewchief version"
+  assert_eq 1.1.0 "$(jq -r '.version // "MISSING"' "$(manifest crewchief)")" "crewchief version"
   assert_file "$(manifest crewchief-extras)"
   assert_eq 1.0.0 "$(jq -r '.version // "MISSING"' "$(manifest crewchief-extras)")" "crewchief-extras version"
   assert_file "$(manifest agent-board)"

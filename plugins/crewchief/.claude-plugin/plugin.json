@@ -1,7 +1,7 @@
 {
   "name": "crewchief",
   "displayName": "Crew Chief",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Plan first, stop for your OK, then route each piece to the cheapest agent that can do it well. An 11-agent team for Claude Code.",
   "author": { "name": "Vikram Menon", "url": "https://github.com/VikramMenon09" },
   "homepage": "https://vikrammenon09.github.io/crewchief/",
@@ -23,6 +23,12 @@
       "title": "Approval gate",
       "description": "Stop for your OK after the plan, before any edit or agent dispatch, on every non-trivial task.",
       "default": true
+    },
+    "block": {
+      "type": "boolean",
+      "title": "Block edits until your OK",
+      "description": "Deny Edit, Write, NotebookEdit and Agent calls until a prompt of yours starts with ok, okay, yes, y, go, approved, lgtm or proceed. Your next other prompt locks it again. Shell commands and MCP tools can still write files.",
+      "default": false
     }
   }
 }

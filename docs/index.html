@@ -146,7 +146,7 @@
 <section id="limits" class="col">
   <h2>Honest limits: what it does not do</h2>
   <ul class="limits">
-    <li><strong>The gate is an instruction, not a lock.</strong> It is rules the model follows, not an enforced block. It works well; it is not a security boundary.</li>
+    <li><strong>The gate is an instruction unless you turn on <code>block</code>.</strong> With it on, a hook refuses file edits and agent launches until you reply OK. Shell commands and MCP tools are not blocked, so it is not a security boundary.</li>
     <li><strong>It cannot pick your main model.</strong> Run <code>/model opus</code> yourself. On other models, design and hard bugs still go to Opus agents.</li>
     <li><strong>The architect, debugger and specialist run on the Opus tier.</strong> To avoid Opus for them, change <code>model:</code> in those agent files.</li>
     <li><strong>Built-in Explore is not overridden.</strong> Plugin agents are namespaced, so searches go to <code>crewchief:scout</code>.</li>

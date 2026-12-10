@@ -4,7 +4,7 @@ A plugin for Claude Code that plans first and stops for your OK. Then a Manager 
 
 On any task that isn't trivial, Claude writes a plan: who does what, which files each agent may touch, and what "done" looks like. Then it stops. No edits, no deletes and no agents start until you say OK. After that, Haiku agents do the lookups, Sonnet agents build and write, and Opus agents get the design calls and the hard bugs. The Manager (your main session) reads each report and spot-checks it before passing anything on.
 
-It is 11 agents, one playbook skill and two hooks. I kept finding Claude Code editing files before I'd agreed to the approach, so I wrote the stop in.
+It is 11 agents, one playbook skill and a few small hooks. I kept finding Claude Code editing files before I'd agreed to the approach, so I wrote the stop in.
 
 ## Install
 
@@ -31,10 +31,10 @@ Updates: `/plugin marketplace update crewchief`, or turn on auto-update for the 
 ## What happens on a task
 
 1. **Classify.** Build, Debug, Research, Write, Design or Question, and trivial, small or large.
-2. **Plan.** For anything bigger than trivial, Claude posts a plan table with one row per agent: the task, the files it may touch, the files it must not touch, and the check that says it is done. Then it stops. This is the gate.
+2. **Plan.** For anything bigger than trivial, Claude posts a plan table with one row per agent: the task, the files it may touch, the files it must not touch, and the check that says it is done. The table says why each task got its tier and its relative cost (low, medium or high), and a "Not touching" line sits above it. Then it stops. This is the gate.
 3. **You say OK.** Or you change the plan. Trivial work (a one-line answer, one small edit) skips the gate.
 4. **Route.** The Manager gives each piece to the cheapest tier that can do it. Independent pieces run in parallel, and no two agents edit the same file. Hard or high-stakes pieces can get two or three independent attempts.
-5. **Review.** The Manager reads every report, spot-checks the diff, re-runs the key command, and sends failures up a tier. Subagents never delegate further.
+5. **Review.** The Manager reads every report, spot-checks the diff, re-runs the key command, and sends failures up a tier. Subagents never delegate further. When a task has to move up a tier, the Manager notes it in `.claude/crewchief-routing.md` in your project and reads that file next time.
 6. **Report.** The outcome first, then what changed, what was verified and what wasn't.
 
 The full loop has seven steps, numbered 0 to 6. Its text lives in the `crewchief:playbook` skill, which loads on demand.
@@ -59,12 +59,14 @@ The rules say: "Short names mean the `crewchief:` agent; always pass the full id
 
 ## Options
 
-Two options, set at install or later with `/plugin configure crewchief@crewchief` (or `/config` on 2.1.269 and later).
+Three options, set at install or later with `/plugin configure crewchief@crewchief` (or `/config` on 2.1.269 and later).
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
 | `reminder` | `full`, `short`, `off` | `short` | How much of the rules to repeat on every prompt. The full rules always load at session start and after compaction |
 | `gate` | `true`, `false` | `true` | Whether Claude stops for your OK after the plan |
+
+`block` (`true` or `false`, default `false`) turns the stop into a real block. A hook refuses Edit, Write, NotebookEdit and agent launches until your reply starts with an OK ("ok", "yes", "go", "approved", "lgtm" or "proceed"). Any other new message locks it again, and small edits wait too. Type the OK as a message: approving through a question card or plan mode does not unlock it. Read-only scouts still run. Shell commands and MCP tools are not blocked, so it is not a sandbox. A scheduled prompt that starts with an OK word would also unlock it.
 
 If the gate gets in the way on a task you trust, turn it off. The routing and the review rules stay on.
 
@@ -107,7 +109,7 @@ Both live in the same marketplace and both are optional.
 
 ## Honest limits
 
-- **The gate is an instruction, not a block.** Nothing in the plugin stops Claude from editing before you answer. It is a rule in Claude's context, and a rule in context can be ignored. Claude Code's permission settings are what enforce anything.
+- **By default the gate is an instruction, not a block.** A rule in Claude's context can be ignored. Turn on `block` to have a hook refuse edits and agent launches until your OK. Even then, shell commands and MCP tools can still write; Claude Code's permission settings cover those.
 - **It can't set your model.** See "Put the Manager on Opus" above.
 - **It doesn't replace the built-in Explore agent.** Plugin agents are namespaced (`crewchief:scout`), and only a user- or project-level agent named exactly `Explore` replaces the built-in one. The rules send codebase searches to `crewchief:scout` instead. If you want Explore itself on Haiku, see the snippet below.
 - **The architect, debugger and specialist run on the Opus tier.** If you'd rather not use Opus for them, change `model:` in those agent files or ask the Manager to route around them.
